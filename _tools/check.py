@@ -57,6 +57,8 @@ for p, (text, lang, canon, alts, noindex) in pages.items():
         errors.append(f"{name}: form _lang={form_lang.group(1)} but page lang={lang}")
     if canon != url_of(p):
         errors.append(f"{name}: canonical {canon!r} != {url_of(p)!r}")
+    if not alts:
+        continue  # single-language page (e.g. en/devops/): no twin to pair with
     if set(alts) != {"uk", "en", "x-default"}:
         errors.append(f"{name}: hreflang set is {sorted(alts)}")
         continue
