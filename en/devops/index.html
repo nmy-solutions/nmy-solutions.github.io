@@ -12,101 +12,135 @@
 <meta property="og:site_name" content="NMY Agency">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://nmy.agency/en/devops/">
-<meta property="og:image" content="https://nmy.agency/img/og.jpg">
+<meta property="og:image" content="https://nmy.agency/img/og-devops.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0a0a0b">
 <link rel="icon" href="/favicon.png">
-<link rel="preload" href="../../fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../css/site.css?v=20261201">
+<link rel="preload" href="../../fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../img/devops/hero-1600.webp" as="image" imagesrcset="../../img/devops/hero-800.webp 800w, ../../img/devops/hero-1600.webp 1600w" imagesizes="100vw">
+<link rel="stylesheet" href="../../css/site.css?v=20261126">
+<link rel="stylesheet" href="../../css/devops.css?v=20261201">
+<!-- Photos: Unsplash License (free for commercial use). hero, rack: Tyler (@tylergm); night: Vitaly Gariev. Turned grayscale. -->
 </head>
-<body>
+<body class="dv">
 
 <header>
   <div class="wrap nav">
     <a href="../" class="logo"><b><span class="red">N</span>MY</b><small>AGENCY</small></a>
-    <a class="btn btn-dark" href="#contact">Book a free review</a>
+    <a class="btn" href="#contact">Book a free review</a>
   </div>
 </header>
 
 <main id="top">
 
-<section class="hero">
+<section class="d-hero grain">
+  <img class="d-bg" src="../../img/devops/hero-1600.webp" srcset="../../img/devops/hero-800.webp 800w, ../../img/devops/hero-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="900" fetchpriority="high">
   <div class="wrap">
-    <h1 class="h1-long">Your app <span class="hl">stays up<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M5 17C70 7 190 3 295 12" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg></span>, even when your team ships updates every day.</h1>
-    <p class="lead">AI helps your team write code faster. More updates mean more things can break. We make sure they don’t.</p>
-    <div class="btns">
+    <h1>Your app <span class="hot nw">stays up,</span></h1>
+    <p class="d-sub serif">even when your team ships updates every day.</p>
+    <p class="d-lead">AI helps your team write code faster. More updates mean more things can break. We make sure they don’t.</p>
+    <div class="d-btns">
       <a class="btn btn-red" href="#contact">Book a free 20-minute review</a>
+      <a class="d-link" href="#services">See what we do</a>
+    </div>
+  </div>
+  <div class="fuse" aria-hidden="true">
+    <div class="wrap">
+      <span class="fuse-line"><i class="spark"></i></span>
+      <ol>
+        <li><b>09:14</b>Update shipped</li>
+        <li><b>11:02</b>Update shipped</li>
+        <li><b>14:37</b>Update shipped</li>
+        <li><b>17:51</b>Update shipped</li>
+        <li><b>0 min</b>Downtime</li>
+      </ol>
     </div>
   </div>
 </section>
 
-<section id="problems" class="sec dark">
+<section id="problems" class="d-sec">
   <div class="wrap">
-    <div class="sec-head">
-      <p class="kicker"><b>01</b> / Sounds familiar?</p>
-      <h2>Faster code, more things that break.</h2>
+    <div class="d-head">
+      <p class="d-label"><b>01</b> / Sounds familiar?</p>
+      <h2 class="d-h2">Faster code, <span class="hot">more things that break.</span></h2>
     </div>
-    <div class="cards">
-      <div class="card"><b>Down</b><h3>The app goes down after an update</h3></div>
-      <div class="card"><b>Bills</b><h3>Server bills keep growing</h3></div>
-      <div class="card"><b>1 person</b><h3>Only one person knows how it all works</h3></div>
+    <div class="dom" data-anim aria-hidden="true" title="Tap to replay">
+      <div class="tile t1"><span>01</span></div>
+      <div class="tile t2"><span>02</span></div>
+      <div class="tile t3"><span>03</span></div>
+      <div class="stop"><span>NMY</span></div>
+    </div>
+    <p class="dom-cap serif">One small slip knocks over the next. We’re the block that stops the chain.</p>
+    <ol class="pains">
+      <li><b>01</b><h3>The app goes down after an update</h3></li>
+      <li><b>02</b><h3>Server bills keep growing</h3></li>
+      <li><b>03</b><h3>Only one person knows how it all works</h3></li>
+    </ol>
+  </div>
+</section>
+
+<section class="d-quote grain" aria-label="Quote">
+  <img class="d-bg" src="../../img/devops/night-1600.webp" srcset="../../img/devops/night-800.webp 800w, ../../img/devops/night-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="900" loading="lazy">
+  <div class="wrap">
+    <blockquote><p class="serif">Most outages aren’t bugs. They’re habits.</p></blockquote>
+  </div>
+</section>
+
+<section id="services" class="d-sec d-services">
+  <div class="wrap">
+    <div class="d-head">
+      <p class="d-label"><b>02</b> / What we do</p>
+      <h2 class="d-h2">We keep your app online, <span class="hot">fast and in your hands.</span></h2>
+    </div>
+    <div class="svc">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4h-4"/></svg><h3>Updates without downtime</h3><p>New versions go out quietly. If something breaks, the old one is back in a minute.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg><h3>Know before your customers do</h3><p>The system watches itself and alerts us when something is off.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v14c0 1.7 3.1 3 7 3s7-1.3 7-3V5"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg><h3>Backups that really work</h3><p>Your data doesn’t disappear. Every month we check that a backup really restores.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l6 6 4-4 8 8"/><path d="M21 11v6h-6"/></svg><h3>Lower server bills</h3><p>We find what you overpay for and remove it.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><h3>Faster releases</h3><p>New features reach your customers in days, not weeks.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><h3>Survives traffic spikes</h3><p>Ads or a busy season won’t take your app down.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><h3>Safety net for <span class="nw">AI-written</span> code</h3><p>Automatic checks catch mistakes before your customers see them.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 13l2 2 4-4"/></svg><h3>Get ready for security reviews</h3><p>When a bank, a partner or a big client asks for a security audit, we prepare your system and the documents.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9"/><path d="M17 6l3 3"/></svg><h3>You own everything</h3><p>Domain, servers, code and access are in your name, with plain-language instructions. You don’t depend on one person.</p></div>
     </div>
   </div>
 </section>
 
-<section id="services" class="sec">
+<section id="results" class="d-sec">
   <div class="wrap">
-    <div class="sec-head">
-      <p class="kicker"><b>02</b> / What we do</p>
-      <h2>We keep your app online, fast and in your hands.</h2>
+    <div class="d-head">
+      <p class="d-label"><b>03</b> / Our track record</p>
+      <h2 class="d-h2">What this looked like <span class="hot">for others.</span></h2>
     </div>
-    <div class="feats feats-3">
-      <div class="feat"><h3>Updates without downtime</h3><p class="muted">New versions go out quietly. If something breaks, the old one is back in a minute.</p></div>
-      <div class="feat"><h3>Know before your customers do</h3><p class="muted">The system watches itself and alerts us when something is off.</p></div>
-      <div class="feat"><h3>Backups that really work</h3><p class="muted">Your data doesn’t disappear. Every month we check that a backup really restores.</p></div>
-      <div class="feat"><h3>Lower server bills</h3><p class="muted">We find what you overpay for and remove it.</p></div>
-      <div class="feat"><h3>Faster releases</h3><p class="muted">New features reach your customers in days, not weeks.</p></div>
-      <div class="feat"><h3>Survives traffic spikes</h3><p class="muted">Ads or a busy season won’t take your app down.</p></div>
-      <div class="feat"><h3>Safety net for <span class="nw">AI-written</span> code</h3><p class="muted">Automatic checks catch mistakes before your customers see them.</p></div>
-      <div class="feat"><h3>Get ready for security reviews</h3><p class="muted">When a bank, a partner or a big client asks for a security audit, we prepare your system and the documents.</p></div>
-      <div class="feat"><h3>You own everything</h3><p class="muted">Domain, servers, code and access are in your name, with plain-language instructions. You don’t depend on one person.</p></div>
+    <div class="recs">
+      <div class="rec" data-anim><div class="flip" role="img" aria-label="Minus 50%"><i class="s" aria-hidden="true">−</i><i aria-hidden="true">5</i><i aria-hidden="true">0</i><i class="s" aria-hidden="true">%</i></div><h3>Cloud bill cut in half</h3><p>Software company · switched off servers nobody used, compute spend down about 50%</p></div>
+      <div class="rec" data-anim><div class="flip" role="img" aria-label="99.99%"><i aria-hidden="true">9</i><i aria-hidden="true">9</i><i class="s" aria-hidden="true">.</i><i aria-hidden="true">9</i><i aria-hidden="true">9</i><i class="s" aria-hidden="true">%</i></div><h3>Uptime</h3><p>Product team · updates go out without downtime</p></div>
+      <div class="rec" data-anim><div class="flip" role="img" aria-label="7 times"><i aria-hidden="true">7</i><i class="s" aria-hidden="true">×</i></div><h3>New services live 7× faster</h3><p>Same team · one ready template for every new service</p></div>
+      <div class="rec" data-anim><div class="flip" role="img" aria-label="From zero"><i aria-hidden="true">F</i><i aria-hidden="true">R</i><i aria-hidden="true">O</i><i aria-hidden="true">M</i><i class="s" aria-hidden="true"> </i><i aria-hidden="true">0</i></div><h3>A banking app from zero</h3><p>Fintech mobile bank · the whole cloud setup built from scratch, with strict security and audit rules</p></div>
+      <div class="rec" data-anim><div class="flip" role="img" aria-label="Undo"><i aria-hidden="true">U</i><i aria-hidden="true">N</i><i aria-hidden="true">D</i><i aria-hidden="true">O</i></div><h3>Every change recorded and reversible</h3><p>Crypto trading platform · walls between environments, so a problem in one place can’t spread</p></div>
+      <div class="rec" data-anim><div class="flip" role="img" aria-label="Passed"><i aria-hidden="true">P</i><i aria-hidden="true">A</i><i aria-hidden="true">S</i><i aria-hidden="true">S</i><i aria-hidden="true">E</i><i aria-hidden="true">D</i></div><h3>A government security audit</h3><p>Audiobook app · plus 13 releases in one quarter and a cheaper hosting plan</p></div>
     </div>
-  </div>
-</section>
-
-<section id="results" class="sec soft">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="kicker"><b>03</b> / Our track record</p>
-      <h2>What this looked like for others.</h2>
-    </div>
-    <div class="cards">
-      <div class="card"><b>−50%</b><h3>Cloud bill cut in half</h3><p>Software company · switched off servers nobody used, compute spend down about 50%</p></div>
-      <div class="card"><b>99.99%</b><h3>Uptime</h3><p>Product team · updates go out without downtime</p></div>
-      <div class="card"><b>7×</b><h3>New services live 7× faster</h3><p>Same team · one ready template for every new service</p></div>
-      <div class="card"><b>From 0</b><h3>A banking app from zero</h3><p>Fintech mobile bank · the whole cloud setup built from scratch, with strict security and audit rules</p></div>
-      <div class="card"><b>Undo</b><h3>Every change recorded and reversible</h3><p>Crypto trading platform · walls between environments, so a problem in one place can’t spread</p></div>
-      <div class="card"><b>Passed</b><h3>A government security audit</h3><p>Audiobook app · plus 13 releases in one quarter and a cheaper hosting plan</p></div>
-    </div>
-    <div class="byline">
+    <div class="lead-by">
       <p>Led by <b>Ivan Nemyrovskyi</b> · DevOps since 2019 · AWS Certified Solutions Architect – Associate</p>
-      <p class="muted">Results from Ivan’s DevOps work at product companies and from agency clients.</p>
+      <p class="d-note">Results from Ivan’s DevOps work at product companies and from agency clients.</p>
     </div>
   </div>
 </section>
 
-<section id="contact" class="contact dark">
+<section id="contact" class="contact d-contact">
+  <img class="d-bg" src="../../img/devops/rack-1600.webp" srcset="../../img/devops/rack-800.webp 800w, ../../img/devops/rack-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="900" loading="lazy">
   <div class="wrap">
     <div>
-      <p class="kicker"><b>04</b> / Free review</p>
-      <h2>Book a free <span class="nw">20-minute</span> review.</h2>
+      <p class="d-label"><b>04</b> / Free review</p>
+      <h2>Book a free <span class="hot nw">20-minute</span> review.</h2>
       <ul class="perks">
         <li>We look at your setup together</li>
         <li>We name the 3 biggest risks</li>
         <li>No obligation</li>
       </ul>
+      <p class="d-hunt serif">We hunt the standing dominos before they fall.</p>
       <div class="direct">
         <p>Or email us: <a href="mailto:ivan.nemyrovskyi@nmy.agency">ivan.nemyrovskyi@nmy.agency</a></p>
       </div>
@@ -143,5 +177,14 @@
 </footer>
 
 <script src="https://formgong.com/fg.js" defer></script>
+<script>
+// play the dominos and flip tiles once they scroll into view; tap the dominos to replay
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), { threshold: .4 });
+document.querySelectorAll('[data-anim]').forEach(el => io.observe(el));
+const dom = document.querySelector('.dom');
+dom.onclick = () => { dom.classList.remove('in'); void dom.offsetWidth; dom.classList.add('in'); };
+</script>
 </body>
 </html>
