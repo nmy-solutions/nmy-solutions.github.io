@@ -1,6 +1,8 @@
 """Self-check for this hand-written two-language site. Stdlib only, not a build step.
 Run before every push:  python3 _tools/check.py
+After adding or changing a blog article, first run:  python3 _tools/feed.py
 (_tools/ is not published: Jekyll skips folders that start with an underscore.)"""
+import json
 import re
 import sys
 from pathlib import Path
@@ -42,6 +44,14 @@ for p, (text, lang, canon, alts, noindex) in pages.items():
             target = target / "index.html"
         if not target.exists():
             errors.append(f"{name}: broken link {ref}")
+    for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S):
+        try:
+            json.loads(block)
+        except ValueError as e:
+            errors.append(f"{name}: structured data is not valid JSON ({e})")
+    for image in re.findall(r'<meta property="og:image" content="([^"]+)"', text):
+        if not image.startswith(ORIGIN + "/") or not file_of(image).exists():
+            errors.append(f"{name}: link preview image {image} is not in the repository")
     if re.search(r'href="[^"]*index\.html', text):
         errors.append(f"{name}: link to index.html (use ./ or ../)")
     if noindex:
@@ -76,6 +86,21 @@ for p, (text, lang, canon, alts, noindex) in pages.items():
 locs = set(re.findall(r"<loc>([^<]+)</loc>", (ROOT / "sitemap.xml").read_text(encoding="utf-8")))
 if locs != set(indexable.values()):
     errors.append(f"sitemap.xml differs from the page canonicals: {sorted(locs ^ set(indexable.values()))}")
+
+sys.path.insert(0, str(Path(__file__).parent))
+import feed  # noqa: E402  (the blog feed is generated from the articles and must match them)
+if not feed.FEED.exists() or feed.FEED.read_text(encoding="utf-8") != feed.build():
+    errors.append("en/blog/feed.xml is out of date: run python3 _tools/feed.py")
+if not feed.LLMS.exists() or feed.LLMS.read_text(encoding="utf-8") != feed.build_llms():
+    errors.append("llms.txt is out of date: run python3 _tools/feed.py")
+
+# every article has a card on the blog index, and the card shows the article's own reading time
+blog_index = (ROOT / "en/blog/index.html").read_text(encoding="utf-8")
+cards = dict(re.findall(r'<a class="b-card"[^>]*href="([^"/]+)/">\s*<p class="b-label">.*?(\d+) min read</p>', blog_index, re.S))
+for article in sorted((ROOT / "en/blog").glob("*/index.html")):
+    own = re.search(r"· (\d+) min read ·", article.read_text(encoding="utf-8"))
+    if cards.get(article.parent.name) != (own and own.group(1)):
+        errors.append(f"en/blog/{article.parent.name}/: reading time on the blog index card ({cards.get(article.parent.name)}) differs from the article ({own and own.group(1)})")
 
 print("\n".join(errors) if errors else f"OK: {len(indexable)} indexable pages, hreflang pairs, links and sitemap agree")
 sys.exit(1 if errors else 0)

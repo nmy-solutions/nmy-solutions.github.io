@@ -1,0 +1,10 @@
+# Defaults for every service. A service overrides only what is different.
+image: ""            # required, with a version tag: registry.example.com/orders:1.0.0
+replicas: 3
+port: 8080
+readyPath: /ready    # answers 200 only when the service can take traffic
+shutdownPause: 10    # seconds the pod keeps serving after it is told to stop
+longestRequest: 30   # seconds
+cpu: 100m
+memory: 128Mi
+env: {}              # NAME: "value" (numbers and true/false need quotes)

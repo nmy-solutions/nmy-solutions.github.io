@@ -1,0 +1,5 @@
+apiVersion: v2
+name: service
+description: A starting template for an HTTP service, with rollout, shutdown and maintenance settings
+version: 0.1.0
+kubeVersion: ">=1.30.0-0"   # the built-in sleep action needs Kubernetes 1.30

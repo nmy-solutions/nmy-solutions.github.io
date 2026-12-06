@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lovable backup: what it saves and how to keep your own copy</title>
+<meta name="description" content="A daily Lovable backup covers the database only and is kept up to about 14 days. Files, secrets and sign-in settings are not in it. Five steps for your own copy.">
+<link rel="canonical" href="https://nmy.agency/en/blog/lovable-backup/">
+<meta name="author" content="Ivan Nemyrovskyi">
+<meta property="og:title" content="Lovable backup: what it saves, what it doesn’t, and how to keep your own copy">
+<meta property="og:description" content="One backup a day, up to about 14 days kept, database only. What a restore undoes, and five steps to keep your own copy.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NMY Agency">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://nmy.agency/en/blog/lovable-backup/">
+<meta property="og:image" content="https://nmy.agency/img/og-blog-lovable-backup.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-05">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="alternate" type="application/atom+xml" title="NMY Agency blog" href="https://nmy.agency/en/blog/feed.xml">
+<link rel="icon" href="/favicon.png">
+<link rel="preload" href="../../../fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../css/site.css?v=20261126">
+<link rel="stylesheet" href="../../../css/blog.css?v=20261207">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting",
+ "headline":"Lovable backup: what it saves, what it doesn’t, and how to keep your own copy",
+ "datePublished":"2026-12-05","dateModified":"2026-12-05",
+ "author":{"@type":"Person","name":"Ivan Nemyrovskyi","url":"https://nmy.agency/en/devops/"},
+ "publisher":{"@type":"Organization","name":"NMY Agency","url":"https://nmy.agency/"},
+ "image":"https://nmy.agency/img/og-blog-lovable-backup.jpg",
+ "mainEntityOfPage":"https://nmy.agency/en/blog/lovable-backup/"}
+</script>
+</head>
+<body class="bl">
+
+<header>
+  <div class="wrap nav">
+    <a href="../../" class="logo"><b><span class="red">N</span>MY</b><small>AGENCY</small></a>
+    <a class="btn btn-red" href="../../ai-app-safety-check/#contact">Get a free review</a>
+  </div>
+</header>
+
+<main>
+<article class="post">
+  <p class="b-label"><a href="../">Blog</a> · <b>5 Dec 2026</b> · 13 min read · Ivan Nemyrovskyi</p>
+  <h1 class="b-h1">Lovable backup: what it saves and what it doesn’t. <span class="serif">And how to keep your own copy.</span></h1>
+  <p class="lede">Lovable backs up your app’s database once a day and keeps up to about 14 days of backups. The backup covers the database and nothing else, and Lovable says so itself on its backups page. Uploaded files, secret keys and sign-in settings are not in it. And a restore removes everything that happened after the backup, including new customers. Below: what the backup covers, what it leaves out, and five steps to keep your own copy.</p>
+
+  <div class="post-body">
+    <ul class="b-stats">
+      <li><b>1</b>backup per day. You can’t start an extra one</li>
+      <li><b>~14</b>days of backups are kept, at most</li>
+      <li><b>0</b>uploaded files inside a backup</li>
+    </ul>
+    <h2>In short</h2>
+    <ol class="check">
+      <li>Lovable backs up the database once a day and keeps about 14 days. Uploaded files are not in the backup.</li>
+      <li>A restore replaces the whole database and can’t be undone. Export first.</li>
+      <li>Once a week: download your main table, request a full export, download the uploaded files, and keep all three outside Lovable.</li>
+    </ol>
+    <p>I’m a DevOps engineer. I haven’t built or run an app on Lovable, and I have not tested these steps on one. The facts below come from Lovable’s and Supabase’s documentation as it reads on 5 December 2026, and I quote it so you can check. The order and the warnings are my own judgment. If a button has moved, the links at the end go to the current pages.</p>
+    <p>This article is about Lovable’s built-in backend: the database, user accounts and file storage that Lovable runs for you. The database is where your app keeps its records, in tables. A table is like one sheet of a spreadsheet. If you connected your own Supabase project, see the last section.</p>
+    <p>Lovable is open about the limits described here. It also lets you export the whole database, keeps a deleted project for 60 days, and asks you to type the project’s name before it removes a database.</p>
+
+    <h2>What the daily backup is</h2>
+    <p>Lovable’s words: “Lovable takes one backup per day and keeps up to roughly 14 days of them.” You find the list under More → Database → Manage → Backups. Each row shows the time of the backup, in UTC. Each row also has a button, Restore to this backup. Look at the list, but don’t click that button before you read the next section.</p>
+    <p>It has three limits.</p>
+    <ul>
+      <li><b>It is the database only.</b> “Backups and exports cover the database only, both structure and data. Files in storage are separate.” Lovable also says a restore is “not a full recovery of your app”.</li>
+      <li><b>It is once a day.</b> You can restore a listed backup, “but not a moment between two of them, and you cannot take a backup on demand from that page”. Everything saved between the backup and the problem is not in it. That can be up to a day of data.</li>
+      <li><b>Some settings are outside it.</b> Asked whether a restore brings back scheduled jobs and email sending, Lovable answers: “Not reliably.”</li>
+    </ul>
+
+    <h2>What a restore undoes</h2>
+    <p>A restore replaces the whole database with the older copy: the records and the structure of the tables. Lovable warns: “Restoring cannot be undone. Any data created or changed after the chosen backup is lost.”</p>
+    <p>Lovable lists what that means for your customers:</p>
+    <ul>
+      <li>“People who signed up after the backup lose their accounts.”</li>
+      <li>“Password changes made after the backup are undone.”</li>
+      <li>“Uploaded files stay in storage, but the records describing them go back too, so files added after the backup stop appearing in your app.”</li>
+    </ul>
+    <p>If the structure of your tables changed after the backup, your app’s code may no longer match the database. Lovable’s advice before any restore: “To keep the current state, export your database first.” Step 2 below shows how.</p>
+    <p>Three more facts. During a restore “the database is unavailable for a few minutes”, and Lovable adds that it “does not guarantee how long it takes”. If a restore fails, Lovable tells you to “contact support before you make more database changes”; on the Free plan the contact form is not available. And “Anyone with edit access to the project can restore a backup.” Check who has edit access.</p>
+    <p>You also can’t practise a restore safely inside Lovable: “A restore always replaces the same project’s database.” Lovable’s documentation describes no way to restore a backup into a test copy.</p>
+    <p>The Revert button in the version history does not help with lost records either. Lovable: “Reverting restores your project's code only”.</p>
+
+    <h2>Two settings to check today</h2>
+    <ul>
+      <li><b>What the AI may do with your records.</b> By default Lovable’s AI may add, change or delete records without asking: the permission “Change data” is set to “Always allow”. You can change it to “Ask each time” under Account settings → Permissions.</li>
+      <li><b>Drafts.</b> A draft is a copy of your project for trying a change. Before you accept a draft that changes the database, request an export. Lovable says it “doesn't take a backup of your database when it accepts a draft”.</li>
+    </ul>
+
+    <h2>A routine for your own copy</h2>
+    <p>The daily backup stays inside Lovable. These five steps give you copies outside it. None of them changes your customers’ data or your published app, as long as you click only the buttons named here. Some of these screens also have buttons that delete things; each step says which ones to leave alone.</p>
+    <p>One thing before you start. Lovable pauses a backend “after about 7 days without activity”, and you can’t export while it is paused. Opening the project in the editor wakes it up; that takes a few minutes. A running backend uses credits again, so for an app that nobody uses yet, a weekly routine costs more than leaving it paused.</p>
+
+    <h3><span>1.</span> Download your most important table and open it</h3>
+    <p>In More → Database, open the table that holds your customers or orders. If a filter is on, remove it first: Lovable says the file contains “every row that matches your current filters”. Click Export CSV and nothing else on this screen. A double-click on a value edits it, and Lovable warns: “Edits apply directly to your project's database, the same database your published app uses.”</p>
+    <p>A CSV file is a plain list that any spreadsheet program opens. Lovable describes it as the way to get “a copy you can open yourself”. Open the file, look for a record from yesterday, and check that the number of rows is close to the number Lovable shows next to the table. This shows that the data in this table can be read outside Lovable.</p>
+    <p>Your users’ sign-in accounts are managed under More → Users. Lovable’s documentation describes no download for that list. The accounts are inside the full export in step 2.</p>
+
+    <h3><span>2.</span> Export the whole database</h3>
+    <p>Go to More → Database → Manage → Settings. In Export project data, click Export data, then Export, then Start export. The same screen has other rows with buttons. Leave them all alone. Manage, next to Database size and Database storage, changes how many credits you pay, and Lovable says: “You can increase storage but not decrease it.” Pause stops your app’s data until you wake it up. Remove deletes the database, its backups, the user accounts and the files.</p>
+    <p>Lovable emails you when the export is ready and saves the file to your project’s storage. Download it from More → Storage “and keep it somewhere else”.</p>
+    <p>A copy of the export stays in your project’s storage after you download it. Lovable’s documentation does not say that old exports are removed, and it says that “stored files continue to use credits”. When your downloaded copy is safe, delete the old export file from storage, and nothing else there: read the file name twice before you delete.</p>
+    <p>Three things to know about this file.</p>
+    <ul>
+      <li>You can’t open it yourself. It is “a compressed PostgreSQL archive” that a developer loads into a new database.</li>
+      <li>You can’t load it back into Lovable either: “An export does not appear as a restore point.” The Backups page restores only Lovable’s own daily backups. The export is for loading into another database, for example a Supabase project you own.</li>
+      <li>It holds “your users’ accounts and their password hashes”, and a hash is the scrambled form in which a password is stored. Keep the file as private as the database itself.</li>
+    </ul>
+    <p>You can request one export every 24 hours.</p>
+
+    <h3><span>3.</span> Download the uploaded files</h3>
+    <p>They are not in the backup and not in the export. In More → Storage, files are grouped into buckets. Open each bucket, select the files and click Download; several files arrive as one zip archive. Lovable’s documentation doesn’t say how folders or a very large number of files download, so check that the zip holds as many files as the bucket.</p>
+    <p>For your customers’ files, use only Download here. Deleting a file can’t be undone, and the daily backup doesn’t cover files. Lovable’s documentation gives you no way to bring a deleted file back yourself, so treat your downloaded copy as the only one. The Storage settings have two buttons to leave alone: Pause storage pauses the database, the user accounts and the files, and Remove storage deletes all three.</p>
+
+    <p><b>Keep these three downloads safe.</b> They hold your customers’ personal data. Keep them on an encrypted disk. Don’t send them by email or chat, and don’t upload them to GitHub. Keep the newest two or three copies, plus one older copy from each month, and delete the rest: a record that disappeared a month ago is missing from every recent copy. If a developer needs the export, give access for the job and take it back afterwards.</p>
+
+    <h3><span>4.</span> Keep the code somewhere else too</h3>
+    <p>Lovable’s advice: “Keep your app’s code in version control, such as GitHub.” GitHub is a website that stores code and its earlier versions. Lovable’s GitHub sync is available on all plans and creates a repository (a folder for your code) in your own GitHub account. The repository is “private by default”; leave it private.</p>
+    <p>It holds your code, not your database: Lovable says the repository never contains “the data inside your database”, and secrets stay out of it. One documented exception: if you ever asked Lovable to copy real records into a draft, those rows were saved in a file in your project’s code, db/seed.sql, so they are in the repository too. The sync works in both directions, so a change someone makes on GitHub comes back into your Lovable project. Don’t delete the repository, and never put exports or customer files in it.</p>
+
+    <h3><span>5.</span> Write down what the copies still miss</h3>
+    <p>The export leaves out “files in storage, edge function code, secrets, sign-in provider settings, or your project’s API keys”. Step 3 covers the files. Edge function code, which is code that runs on the server, is in the repository from step 4. That leaves four things to write down: the sign-in settings, the secrets, your scheduled jobs and your email sending.</p>
+    <p>Lovable’s advice for sign-in: “Write down the sign-in configuration you would need to set up again.” Secrets are the private keys your app uses to reach services such as Stripe. Write down the name of each secret and which service issued it. Lovable never shows a saved value again: “Secrets are write-only”. If you still have a value, keep it in a password manager. If you don’t, you can create a new key at that service on the day you need it.</p>
+    <p>Scheduled jobs are tasks your app runs by the clock, such as a nightly reminder. After a move Lovable tells you to “recreate missing schedules”, and it says a copy of the database “does not carry working email sending”. If your app uses Lovable’s connectors to other services: “Connections are not exported.” So list your jobs, the email service you send through, and each connected service.</p>
+
+    <p>Put steps 1 to 3 in your calendar. Once a week is a reasonable start: if you ever need your own copy, it is at most a week old.</p>
+
+    <h2>Three ways to lose the backups, or lose access to them</h2>
+    <ul>
+      <li><b>Remove database.</b> This button “deletes the database, its backups, your app’s user accounts, and the files in storage, and cannot be undone”. Exports saved in storage are deleted too. Remove storage in the Storage settings does the same.</li>
+      <li><b>No credits.</b> Credits are the units you pay Lovable with. When they run out, Lovable keeps the data, but you “cannot access or export it until the services run again”. Your app also stops saving and showing data. To get back in, add credits and then click Wake up: “A top-up does not wake the backend by itself”. On the Free plan you can’t buy a top-up: Lovable’s instruction there is to upgrade to a paid plan. Free monthly credits come back on the 1st of each month. If you plan to cancel a paid plan, export first.</li>
+      <li><b>A deleted project.</b> Lovable pauses its database and keeps the project for 60 days. After that it “deletes the project permanently”. And “The 60 days count from the first deletion”, even if you restore the project and delete it again.</li>
+    </ul>
+
+    <h2>Proving the copy restores</h2>
+    <p>A backup you have never restored may not work when you need it. For the CSV file, the proof is opening it, finding yesterday’s record and comparing the number of rows. For the full export, the proof is loading it into a separate database. Lovable’s own instruction: “Test it in a separate Supabase project you own first.” Lovable calls work of this kind developer work. Its advice, written about moving a backend to another provider: “If you don't write code yourself, ask Lovable in the project chat to walk you through the steps, or plan for a developer to help.” Two cautions. Chat messages can use credits. And the loading happens outside Lovable, with a command-line tool on a computer.</p>
+    <p>It is also one of the five checks in my paid <a href="../../ai-app-safety-check/">safety check</a>. You create a new Supabase project in your own account. Supabase’s free plan covers two projects with 500 MB of database each; above that the test costs money. I load your export into it, compare the tables and the number of rows with your live database, tell you what loaded and what did not, and delete the copy. I have not done this with a Lovable export yet, so I don’t promise that everything loads at the first attempt. This tests your export. It can’t test Lovable’s own daily backups. If someone else runs the test for you, make sure that test project is deleted afterwards: it holds a full copy of your customers’ data.</p>
+
+    <h2>If you use your own Supabase project</h2>
+    <p>How to tell: Lovable says that after connecting, “More → Supabase shows your Supabase project's name and status”. In that case the five steps above don’t apply as written: for the database and the files “you use the Supabase dashboard instead”.</p>
+    <p>And the backups are not Lovable’s. Lovable’s comparison table says infrastructure, including backups, is “Managed by you in Supabase”. Supabase makes daily backups on its paid plans. For the free plan it recommends that you “regularly export” the data yourself, and its backups “do not include objects you store via the Storage API”, which means uploaded files. Deleting the Supabase project also deletes its backups. The details are in <a href="../supabase-backup/">Supabase backup</a>.</p>
+
+    <h2>A five-question check</h2>
+    <ol class="check">
+      <li>When did you last download a table and open the file?</li>
+      <li>Where is your newest full export, outside Lovable?</li>
+      <li>Do you have a copy of your customers’ uploaded files?</li>
+      <li>Who has edit access and could restore a backup?</li>
+      <li>If you restored last night’s backup now, which customers would lose their accounts?</li>
+    </ol>
+    <p>More checks of this kind: <a href="../vibe-coded-app-security-checklist/">15 checks you can do yourself</a>.</p>
+  </div>
+
+  <aside class="author">
+    <p>I’m Ivan, a DevOps engineer since 2019 and AWS Certified Solutions Architect – Associate. I haven’t run an app on Lovable; this article comes from its documentation. Send me your app’s address and I’ll record a free 10-minute review of what a visitor can see from the outside.</p>
+    <a class="btn btn-red" href="../../ai-app-safety-check/#contact">Get a free 10-minute review</a>
+  </aside>
+
+  <section class="sources">
+    <h2>Sources</h2>
+    <p>Read on 5 December 2026.</p>
+    <ol>
+      <li>Lovable documentation: <a href="https://docs.lovable.dev/features/database-backups" rel="noopener">Back up, restore, and export your project’s database</a>, <a href="https://docs.lovable.dev/features/database" rel="noopener">Database</a>, <a href="https://docs.lovable.dev/features/storage" rel="noopener">Storage</a>, <a href="https://docs.lovable.dev/features/database-pause-remove" rel="noopener">Pause, resume, or remove your project’s database</a>, <a href="https://docs.lovable.dev/features/projects/delete-project" rel="noopener">Delete a project</a>, <a href="https://docs.lovable.dev/introduction/out-of-credits" rel="noopener">What happens when you run out of credits</a></li>
+      <li>Lovable documentation: <a href="https://docs.lovable.dev/integrations/github" rel="noopener">Sync your Lovable project with GitHub</a>, <a href="https://docs.lovable.dev/integrations/git-sync-overview" rel="noopener">Git sync overview</a>, <a href="https://docs.lovable.dev/features/secrets" rel="noopener">Secrets</a>, <a href="https://docs.lovable.dev/features/cloud" rel="noopener">Built-in backend</a> (permissions), <a href="https://docs.lovable.dev/features/drafts" rel="noopener">Drafts</a>, <a href="https://docs.lovable.dev/features/projects/history" rel="noopener">Version history</a>, <a href="https://docs.lovable.dev/introduction/support-policy" rel="noopener">Support policy</a>, <a href="https://docs.lovable.dev/integrations/supabase" rel="noopener">Connect to Supabase</a></li>
+      <li>Supabase documentation, <a href="https://supabase.com/docs/guides/platform/backups" rel="noopener">Database backups</a></li>
+    </ol>
+  </section>
+  <nav class="more" aria-label="Read next">
+    <h2>Read next</h2>
+    <ul>
+      <li><a href="../vibe-coded-app-security-checklist/">Vibe-coded app security checklist: 15 checks you can do yourself</a></li>
+    </ul>
+  </nav>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="../../" class="logo"><b><span class="red">N</span>MY</b><small>AGENCY</small></a>
+    <span>© 2026 NMY Agency · <a href="../">Blog</a> · <a href="../../check/">Free check</a> · <a href="../../privacy.html">Privacy notice</a></span>
+    <p class="imprint">Not affiliated with Lovable, Replit, Bolt or Supabase.</p>
+    <p class="imprint">Ivan Nemyrovskyi, individual entrepreneur registered in Georgia · <a href="mailto:ivan.nemyrovskyi@nmy.agency">ivan.nemyrovskyi@nmy.agency</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

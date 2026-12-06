@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#444">
+<iframe id="f" style="border:0;display:block;background:#fff"></iframe><pre id="m"></pre>
+<script>
+const q = new URLSearchParams(location.search), w = +q.get("w"), f = document.getElementById("f");
+f.width = w; f.height = +q.get("h") || 900; f.src = q.get("u");
+if (q.get("y")) f.style.marginTop = -q.get("y") + "px";
+f.onload = () => setTimeout(() => {
+  const d = f.contentDocument, e = d.documentElement, out = [];
+  d.querySelectorAll("body *").forEach(el => {
+    const r = el.getBoundingClientRect();
+    if (r.width && r.right > w + 1 && getComputedStyle(el).position !== "fixed") out.push(el.tagName.toLowerCase() + "." + el.className + " right=" + Math.round(r.right));
+  });
+  // ?answers=yynu...: answer the quiz on /en/check/ (y/n/u per question), ?edit=1 types into the message box first
+  let quiz = null;
+  if (q.get("answers") !== null) {
+    const msg = d.querySelector("textarea[name=message]");
+    if (q.get("edit")) { msg.value = "my own words"; msg.dispatchEvent(new Event("input", {bubbles: true})); }
+    [...q.get("answers")].forEach((c, i) => {
+      const r = d.querySelector(`input[name=q${i + 1}][value=${{y: "yes", n: "no", u: "unsure"}[c]}]`);
+      r.checked = true; r.dispatchEvent(new Event("change", {bubbles: true}));
+    });
+    quiz = {score: d.getElementById("score").textContent, band: d.getElementById("band").textContent, next: d.getElementById("next").textContent,
+            link: (d.querySelector("#next a") || {}).href || "", bars: [...d.querySelectorAll(".bars span")].map(s => s.textContent).join(" | "), fill: [...d.querySelectorAll(".bars i")].map(i => i.style.width + "/" + f.contentWindow.getComputedStyle(i).backgroundColor + "/" + i.parentNode.getBoundingClientRect().width).join(" | "), message: msg.value};
+  }
+  if (q.get("full")) f.height = e.scrollHeight;
+  // ?sel=<css selector>: where that element is on the page, so a screenshot can be cropped to it
+  let box = null;
+  if (q.get("sel")) { const r = d.querySelector(q.get("sel")).getBoundingClientRect(); box = {top: Math.round(r.top + f.contentWindow.scrollY), height: Math.round(r.height)}; }
+  document.getElementById("m").textContent = JSON.stringify({u: q.get("u"), w, scrollWidth: e.scrollWidth, height: e.scrollHeight, overflow: e.scrollWidth > w, sticking_out: out.slice(0, 8), quiz, box});
+  document.title = "done";
+}, 800);
+</script>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample safety check report — NMY Agency</title>
+<meta name="description" content="A sample of the one-page list you get after a safety check of an AI-built app: fix now, fix soon, fine. The app and the findings are invented.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://nmy.agency/en/ai-app-safety-check/sample/">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="/favicon.png">
+<link rel="preload" href="../../../fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../css/site.css?v=20261126">
+<link rel="stylesheet" href="../../../css/devops.css?v=20261206">
+<link rel="stylesheet" href="../../../css/safety.css?v=20261209">
+</head>
+<body class="dv">
+
+<header>
+  <div class="wrap nav">
+    <a href="../../" class="logo"><b><span class="red">N</span>MY</b><small>AGENCY</small></a>
+    <a class="btn" href="../#contact">Get a free review</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="r-top">
+  <div class="wrap">
+    <p class="d-label"><b>Sample</b> / Safety check report</p>
+    <h1>What you get <span class="hot">after three days.</span></h1>
+    <p class="d-lead">This is the one-page list from a safety check. The app and the findings are invented, to show the format. A real list comes with a recorded video where I show each finding on the screen.</p>
+    <ul class="r-meta">
+      <li><b>App</b>a class-booking app for a yoga studio</li>
+      <li><b>Built with</b>Lovable, its own Supabase project, Stripe</li>
+      <li><b>Customers</b>about 300</li>
+    </ul>
+    <p class="r-sum"><span class="now"><b>2</b>fix now</span><span><b>3</b>fix soon</span><span class="ok"><b>4</b>fine</span></p>
+  </div>
+</section>
+
+<section class="d-sec r-sec">
+  <div class="wrap">
+    <h2 class="r-h now">Fix now</h2>
+    <ol class="r-list">
+      <li>
+        <p class="r-q">Can a stranger read your customers’ data?</p>
+        <h3>A visitor who isn’t logged in can read your customer list</h3>
+        <dl>
+          <dt>What I saw</dt><dd>I opened the app in a private window, without logging in, and asked the database for the list named “profiles”. It returned 312 records with names, email addresses and phone numbers.</dd>
+          <dt>What it means</dt><dd>Anyone who knows where to look can copy your customer list, and you would not notice.</dd>
+          <dt>What to do</dt><dd>Add per-row rules to this list, so each customer sees only their own record. Have a developer do it and test login and bookings straight after, because a wrong rule hides the data from your real customers too.</dd>
+        </dl>
+      </li>
+      <li>
+        <p class="r-q">Can an update break the live app?</p>
+        <h3>Your test copy works on live data and takes real payments</h3>
+        <dl>
+          <dt>What I saw</dt><dd>The draft is connected to the same database as the live app, and it uses the live Stripe key. The preview shows no banner about example data.</dd>
+          <dt>What it means</dt><dd>A change you try in the draft changes real bookings. A test payment charges a real card.</dd>
+          <dt>What to do</dt><dd>In Lovable a draft can’t have its own database or its own Stripe key when the database is your own Supabase project. Don’t test bookings or payments in a draft. To test them safely, have a developer set up a separate copy of the app with its own test database and Stripe’s test key. Don’t change the Stripe key in the app you have now: the live app uses the same key.</dd>
+        </dl>
+      </li>
+    </ol>
+
+    <h2 class="r-h">Fix soon</h2>
+    <ol class="r-list" start="3">
+      <li>
+        <p class="r-q">Can you get your data back?</p>
+        <h3>Uploaded files are not in your backup</h3>
+        <dl>
+          <dt>What I saw</dt><dd>Your Supabase plan includes daily backups. I loaded last night’s copy into a new project in your account. I told you the cost first, and checked first that the copy would not send emails or run scheduled jobs. All nine lists were there, and the newest booking was from 21:40 the evening before. The photos your customers upload were not in the copy, because database backups don’t include uploaded files. I deleted the copy after the test.</dd>
+          <dt>What it means</dt><dd>If a mistake or a bad update wipes your records, the daily backup brings the bookings back, but not the files. If the whole Supabase project is deleted, its backups are deleted with it. So keep one copy of the data outside Supabase too.</dd>
+          <dt>What to do</dt><dd>Once a week, copy the uploaded files to a second place, and have a developer export the database outside Supabase.</dd>
+        </dl>
+      </li>
+      <li>
+        <p class="r-q">Would you know it’s down?</p>
+        <h3>Nobody gets a message when the app stops working</h3>
+        <dl>
+          <dt>What I saw</dt><dd>There is no monitor. Spending alerts go to an email address that nobody on the team reads.</dd>
+          <dt>What it means</dt><dd>A customer finds the outage before you do.</dd>
+          <dt>What to do</dt><dd>A monitor that every 5 minutes opens the home page, the login page and a status address that answers OK only when the database answers and never shows a record. It sends a message to your phone. A developer confirms that it reports an error when the database is down.</dd>
+        </dl>
+      </li>
+      <li>
+        <p class="r-q">Is it yours?</p>
+        <h3>The domain is registered in a freelancer’s account</h3>
+        <dl>
+          <dt>What I saw</dt><dd>The domain’s registration lists the freelancer who built the first version. You have no login at the domain company.</dd>
+          <dt>What it means</dt><dd>If that person stops answering, you can’t move the site or renew the address.</dd>
+          <dt>What to do</dt><dd>Ask for a transfer to an account in your name now, while it is easy to ask.</dd>
+        </dl>
+      </li>
+    </ol>
+
+    <h2 class="r-h ok">Fine</h2>
+    <ol class="r-list r-fine" start="6">
+      <li><p class="r-q">Is it yours?</p><h3>The code is in your own GitHub account, and the copy is up to date</h3></li>
+      <li><p class="r-q">Is it yours?</p><h3>The database is in a Supabase project you own, and you are its owner</h3></li>
+      <li><p class="r-q">Can you get your data back?</p><h3>Your plan includes daily backups, and last night’s copy restored correctly</h3></li>
+      <li><p class="r-q">Can a stranger read your customers’ data?</p><h3>The other eight lists returned nothing to a visitor who isn’t logged in</h3><p>I did not test what one signed-in customer can see of another customer’s records; that needs two test accounts.</p></li>
+    </ol>
+
+    <div class="fine">
+      <div><h3>What happens next</h3><p>The list is yours. You can fix things yourself, give the list to your developer, or ask me for a fixed price for the fixes.</p></div>
+      <div><h3>This is a sample</h3><p>The app, the numbers and the findings on this page are invented. A real check covers the same five questions, and I can’t promise that nothing else is wrong.</p></div>
+    </div>
+    <div class="after r-cta"><a class="btn btn-red" href="../#contact">Get a free 10-minute review first</a> <a class="d-link" href="../#checks">See what I check</a></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="../../" class="logo"><b><span class="red">N</span>MY</b><small>AGENCY</small></a>
+    <span>© 2026 NMY Agency · <a href="../../blog/">Blog</a> · <a href="../../devops/">DevOps for teams</a> · <a href="../../privacy.html">Privacy notice</a></span>
+    <p class="imprint">Not affiliated with Lovable, Replit, Bolt or Supabase.</p>
+    <p class="imprint">Ivan Nemyrovskyi, individual entrepreneur registered in Georgia · <a href="mailto:ivan.nemyrovskyi@nmy.agency">ivan.nemyrovskyi@nmy.agency</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

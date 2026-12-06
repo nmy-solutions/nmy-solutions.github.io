@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rocket.new shuts down on 31 December 2026: a checklist</title>
+<meta name="description" content="Rocket.new says it will close on 31 December 2026. What to download, which keys to copy by hand, and what to check after the move.">
+<link rel="canonical" href="https://nmy.agency/en/blog/rocket-shutdown-checklist/">
+<meta name="author" content="Ivan Nemyrovskyi">
+<meta property="og:title" content="Rocket.new shuts down on 31 December 2026. A checklist for moving your app out.">
+<meta property="og:description" content="What to download, which keys to copy by hand, and what to check after the move: login emails, payments and the records of your domain.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NMY Agency">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://nmy.agency/en/blog/rocket-shutdown-checklist/">
+<meta property="og:image" content="https://nmy.agency/img/og-blog-rocket-shutdown-checklist.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-05">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="alternate" type="application/atom+xml" title="NMY Agency blog" href="https://nmy.agency/en/blog/feed.xml">
+<link rel="icon" href="/favicon.png">
+<link rel="preload" href="../../../fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../css/site.css?v=20261126">
+<link rel="stylesheet" href="../../../css/blog.css?v=20261207">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting",
+ "headline":"Rocket.new shuts down on 31 December 2026. A checklist for moving your app out.",
+ "datePublished":"2026-12-05","dateModified":"2026-12-05",
+ "author":{"@type":"Person","name":"Ivan Nemyrovskyi","url":"https://nmy.agency/en/devops/"},
+ "publisher":{"@type":"Organization","name":"NMY Agency","url":"https://nmy.agency/"},
+ "image":"https://nmy.agency/img/og-blog-rocket-shutdown-checklist.jpg",
+ "mainEntityOfPage":"https://nmy.agency/en/blog/rocket-shutdown-checklist/"}
+</script>
+</head>
+<body class="bl">
+
+<header>
+  <div class="wrap nav">
+    <a href="../../" class="logo"><b><span class="red">N</span>MY</b><small>AGENCY</small></a>
+    <a class="btn btn-red" href="../../ai-app-safety-check/#contact">Get a free review</a>
+  </div>
+</header>
+
+<main>
+<article class="post">
+  <p class="b-label"><a href="../">Blog</a> · <b>5 Dec 2026</b> · 15 min read · Ivan Nemyrovskyi</p>
+  <h1 class="b-h1">Rocket.new shuts down on 31 December. <span class="serif">A checklist for moving your app out.</span></h1>
+  <p class="lede">Rocket.new, an AI app builder, has told its users by email that it will shut down on 31 December 2026 and urged them to download their code and data, TechCrunch reports. Rocket’s migration guides show how to move the code and connect a domain. They say nothing about login emails or payments, and both can stop working after the move without any error message. Here is my list, in the order I’d do it.</p>
+
+  <div class="post-body">
+    <ul class="b-stats b-stats-sm">
+      <li><b>31 Dec</b>2026: the date in Rocket’s notice</li>
+      <li><b>3</b>places in Rocket where your keys can be. You copy them by hand</li>
+      <li><b>48 h</b>a domain change can take to reach everyone</li>
+    </ul>
+    <h2>In short</h2>
+    <ol class="check">
+      <li>Before 31 December, and better by the 29th: take out the code, copy the keys by hand and download your invoices.</li>
+      <li>Check that the database is in a Supabase account of your own.</li>
+      <li>Put the app on a new host, move your domain, and fix what still points at the old address.</li>
+      <li>Test as a customer would: sign up, reset the password, pay, upload a file.</li>
+    </ol>
+    <p>I’m a DevOps engineer. The job is to keep apps online while they move and change. I haven’t run an app on Rocket. I built this list from Rocket’s own documentation as it reads on 5 December 2026. I also used the documentation of Supabase, Vercel and Stripe, the services its apps use. I could not test anything inside Rocket, and I say where the documentation is unclear. The sources are at the end. Rocket’s documentation may go offline with the company, so save the pages you need.</p>
+    <p>The notice on Rocket’s website, in a screenshot that TechCrunch published, reads: “As we wind down, new purchases are closed. Please download your code and data by December 31, 2026.” It gives no hour and no time zone. Rocket is based in India, where 31 December begins on the afternoon of 30 December US Eastern time. Plan to be finished by 29 December.</p>
+
+    <h2>What stays and what goes</h2>
+    <figure>
+      <div class="fig">
+        <ul class="keep">
+          <li><b>Code</b><span>inside Rocket</span><em>Goes</em></li>
+          <li><b>Secret keys</b><span>Rocket’s settings and the .env file</span><em>Goes</em></li>
+          <li><b>Hosting</b><span>Rocket’s account at Vercel</span><em>Goes</em></li>
+          <li><b>Free Rocket link</b><span>belongs to Rocket</span><em>Goes</em></li>
+          <li><b>Database, user accounts, uploaded files</b><span>your Supabase account</span><em class="ok">Stays</em></li>
+          <li><b>Your own domain</b><span>your domain provider; it points at Rocket until you change it</span><em class="ok">Stays</em></li>
+        </ul>
+      </div>
+      <figcaption>For a web app launched from Rocket and connected to Supabase the way Rocket’s documentation describes. <b>Goes</b> means it disappears with Rocket unless you copy it out. Rocket’s notice does not say what happens to hosting and links; I assume they stop. If you connected your own Netlify account, Rocket’s documentation says the app was deployed to that account: log in to Netlify directly and check that the site, and your domain if you have one, are listed there.</figcaption>
+    </figure>
+
+    <h2>The list, in order</h2>
+
+    <h3><span>1.</span> Take the code out today</h3>
+    <p>Rocket’s documentation gives two ways.</p>
+    <ul>
+      <li><b>Download.</b> In the Code view, the Download button exports the project as a ZIP file. It “requires a paid plan (Pro or above) and is only available on the web browser”.</li>
+      <li><b>Push to GitHub.</b> The GitHub button copies the project into a repository (a project folder with its history) in your own GitHub account. GitHub is a service that stores code.</li>
+    </ul>
+    <p>TechCrunch reports that Rocket “has stopped accepting new purchases”. So if you are on the Free plan, you may not be able to buy the plan that unlocks the download. Rocket’s FAQ says the GitHub push needs one too (“paid plan required”), and its Code sync page says the same about sync. Only the GitHub overview page doesn’t mention a plan. Try both buttons anyway; I can’t check how they behave today. If neither works, write to support@rocket.new now and ask for your code. As a last resort you can try to copy the text files from the Code view one by one; images and fonts can’t be copied this way. If both buttons work, use both: one copy on your computer and one on GitHub.</p>
+    <p>After you click Push, open the repository on GitHub and check that it is marked Private. If it is Public, change it in the repository’s settings. A public repository shows your code, and any keys inside it, to everyone.</p>
+    <p>For a web app there is one more thing to check on GitHub. Rocket’s documentation says that each push goes to a branch named <code>rocket-update</code> and opens a pull request to the branch named <code>main</code>. A branch is a separate copy of the code inside the repository. Open the Pull requests tab. If a request from <code>rocket-update</code> is open, click Merge. Otherwise <code>main</code>, the copy a new host usually publishes, may be an older version.</p>
+    <p>If you change the app in Rocket later, download and push again.</p>
+
+    <h3><span>2.</span> Copy your keys by hand</h3>
+    <p>Your app talks to other services with secret keys: the database, payments, email. Rocket calls them environment variables. Don’t count on the code copy to hold them. Rocket’s documentation says the download holds “an environment template” with “placeholder values”. But one of its migration guides tells you to copy the real values “from Rocket .env file”, so that file may hold real keys. I can’t test which is true for your app. Treat every copy of the code as if it had keys in it, and copy the keys by hand as well.</p>
+    <p>Look in three places.</p>
+    <ol>
+      <li>Open your task’s Settings, then Environment. Copy every name and value from both tabs: Staging (the free Rocket link and the test copy) and Production (the app on your own domain).</li>
+      <li>Open the Code view and copy the contents of the file named <code>.env</code> (<code>env.json</code> for a mobile app).</li>
+      <li>Open Connectors and write down which services are connected.</li>
+    </ol>
+    <p>Put all of it into a password manager, an app that stores passwords. After Rocket closes you can’t read the keys there. You could still create new keys in each service, one by one, but that takes longer.</p>
+    <p>Keys used by Supabase Edge Functions (small programs that run inside Supabase) are a separate case. Rocket’s documentation says they “are stored in Supabase, not in Rocket”, so they stay.</p>
+    <p>Rocket’s migration guide tells you to create a file named <code>.env</code> with these values inside the GitHub repository, and to make that repository private. Rocket’s own page about keys says: “Never commit actual keys to a repository.” I’d follow the second rule. The new host has its own settings page for keys (step 4). If real keys are already in a repository, keep it private. If that repository was ever public, replace those keys with new ones.</p>
+
+    <h3><span>3.</span> Check that the data is in your account</h3>
+    <p>Rocket’s documentation calls Supabase, a database service, “the foundational backend for most Rocket apps”. It says you connect it by logging in to Supabase yourself, and then you choose or create a project. If your app was set up this way, the database, your users’ accounts and their uploaded files are in your Supabase account. Rocket closing does not remove them.</p>
+    <p>Check it. Go to supabase.com and log in directly, without Rocket. You should see the project, and you should be the owner of the organization it belongs to, under an email address you control.</p>
+    <p>Then check your backups; the details are in <a href="../supabase-backup/">Supabase backup</a>. On Supabase’s paid plans a backup is made every day and kept inside Supabase. For projects on the free plan Supabase recommends that you “regularly export” the data yourself. That export needs a tool that works by typed commands, so it is a job for a developer. And Supabase’s backups “do not include objects you store via the Storage API”, which means the files your users uploaded. Download those from the Storage page in Supabase, or ask a developer if there are many.</p>
+    <p>One more thing about the free plan. Supabase says it “may pause applications on the Free Plan that exhibit low activity in a 7-day period”. If your app is offline for a week during the move, log in to Supabase and restore the project.</p>
+    <p>If your app uses a different data service (Rocket also connects Airtable, Strapi and Directus), ask the same question: whose account is it in?</p>
+
+    <h3><span>4.</span> Put the app on a new host</h3>
+    <p>A host is the company whose computers run your app. Rocket has step-by-step guides for two new hosts: Vercel and Replit. Both can start from the GitHub repository from step 1. A developer helps most at this step. Rocket’s guides also offer help with the move (“feel free to reach out”), and its support address is support@rocket.new. Write while someone is there to answer.</p>
+    <p>Three things the guides mention briefly or not at all:</p>
+    <ul>
+      <li>Put the keys from step 2 into the host’s settings page. On Vercel it is called Environment Variables, and Vercel says the values are “encrypted at rest”. Use the values from the tab your customers’ version was published from. Rocket’s documentation says the two tabs hold separate values. As I read it: Production if customers reach the app at your own domain, Staging if they use a free Rocket link. If you are not sure, or the tab is empty, ask a developer before you continue.</li>
+      <li>One key holds your app’s own address (<code>NEXT_PUBLIC_SITE_URL</code> in Rocket’s guide). Rocket’s guide says to set it to your domain. Put in the address your customers will use, not the temporary address the new host gives you. If it already holds your domain, leave it.</li>
+      <li>On Vercel a changed key doesn’t reach the running app until you publish it again (Vercel calls this Redeploy): changes “only apply to new deployments”.</li>
+    </ul>
+    <p>The new host gives the app a temporary address. Open it and check that the pages load, that you can log in with your own account and that your data is there. Do this before you change your domain settings.</p>
+    <p>If your app takes payments through Razorpay, check one more thing, whether or not your address changes. Rocket’s documentation says: “You authorize Rocket through Razorpay’s login flow and Rocket gets scoped access to your account.” It doesn’t say what the running app uses. Ask a developer to check before 31 December, and don’t remove Rocket’s access in Razorpay until payments work on the new host.</p>
+    <p>For a mobile app you take the same two things out of Rocket: the code and a keys file named <code>env.json</code>. Publishing it goes through your own developer accounts at Apple and Google, which is outside this list.</p>
+
+    <h3><span>5.</span> Move your domain</h3>
+    <p>If customers reach your app at your own domain, Rocket’s documentation says that domain is “connected on Rocket’s Vercel account”. I assume the hosting stops on the shutdown date; the notice, as reported, doesn’t say. When it stops, your domain will lead to an app that is no longer there.</p>
+    <p>Before you change anything, take a screenshot of the DNS page at your domain provider. DNS records are the lines that say where your domain leads.</p>
+    <ol>
+      <li>Add the domain at the new host.</li>
+      <li>If the new host is Vercel, it may ask you to prove that the domain is yours with a record of type TXT. Vercel does this when a domain “is in use by another Vercel account”, and yours is attached to Rocket’s. Add that record.</li>
+      <li>For each other record the host shows, look on your DNS page for a record with the same type and the same name. If there is one, change its value to the new one; don’t add a second record. Rocket’s own guide: “You should not keep two different A or CNAME records for the same Host.” If the value is already the same, leave it.</li>
+      <li>Leave records of type MX and other TXT records alone: they usually carry your email.</li>
+    </ol>
+    <p>Rocket’s own guide warns that such changes “can take up to 48 hours” to reach everyone. Don’t leave it for the last days of December.</p>
+    <p>If you bought the domain through Rocket, the purchase went through a company called IONOS. Check that you can log in at IONOS and that the domain is listed in your account.</p>
+    <p>If your customers use a free Rocket link, expect that link to stop working when Rocket’s hosting does. You’ll have to send everyone a new one. Consider buying a domain of your own now, so the next move doesn’t change your address again.</p>
+
+    <h3><span>6.</span> Fix what still points at the old address</h3>
+    <p>Rocket’s three migration guides don’t mention this part. Rocket has a separate page about the Supabase setting; it is in the sources. This step applies if your app’s address changes, for example from a free Rocket link to your own domain.</p>
+    <ul>
+      <li><b>Login emails.</b> The links inside sign-up confirmation and password-reset emails lead to the address saved in Supabase as Site URL. Supabase calls this setting “critical for email confirmations and password resets”. In Supabase open Authentication, then URL Configuration, and put in the new address. On the same page, add the new address to the list named Redirect URLs.</li>
+      <li><b>Sign in with Google.</b> If your app has such a button, its address is saved in one more place: in the Google Cloud Console, under Authorized JavaScript origins. Add the new address there. Ask a developer if you have never opened the Google Cloud Console. For a button of another provider, Rocket’s page says only that the process is similar; ask a developer where that provider keeps the address.</li>
+      <li><b>Payments with Stripe.</b> After a customer pays, Stripe sends a message to an address registered in your Stripe account. Stripe calls this message a webhook. Open the Webhooks page in Stripe and read the address there. If it contains your old app address, change it. Otherwise your app may never learn that a customer paid. If the address contains supabase.co, it belongs to your Supabase project and does not depend on where the app is hosted. It should keep working. Check it with the test payment in step 7.</li>
+      <li><b>Every place you put the link:</b> emails, social profiles, QR codes, other websites.</li>
+    </ul>
+
+    <h3><span>7.</span> Test the app as a customer would</h3>
+    <p>Run these on your real address, after steps 5 and 6. The new host uses the same database as the live app, so your test account and test file are real records. Delete them afterwards.</p>
+    <ul>
+      <li>Sign up with a new email address and click the link in the confirmation email.</li>
+      <li>Reset the password.</li>
+      <li>Pay once. Use Stripe’s test mode if a developer has set it up. Otherwise pay a small real amount and refund it; Stripe keeps its fee.</li>
+      <li>Upload a file and open it again.</li>
+      <li>Open the app on a phone.</li>
+    </ul>
+    <p>Don’t unpublish the Rocket version and don’t cancel your Rocket plan until all five work on your real address.</p>
+
+    <h3><span>8.</span> Remove the access you gave Rocket</h3>
+    <p>When the app works on the new host:</p>
+    <ul>
+      <li><b>First, what can’t wait.</b> Before 31 December, and before you revoke anything: download the code once more, push it to GitHub, merge the new pull request, and download your invoices. Rocket’s documentation gives the path as Settings, Subscription, Upgrade, Manage, Invoice History.</li>
+      <li><b>GitHub.</b> Open Settings, Applications, Authorized OAuth Apps (the list of apps you let into your account). Rocket’s documentation says to find Rocket in that list and click Revoke. The same documentation shows the name DhiWisePvtLtd on the screen where you first gave access, so look for that name too. DhiWise is the company’s earlier name.</li>
+      <li><b>Supabase.</b> In your organization’s settings open OAuth Apps, find Rocket under Authorized apps, and revoke it.</li>
+      <li><b>Netlify,</b> if you connected your own account: open Authorized applications, find Rocket and revoke its access.</li>
+      <li><b>Keys Rocket stored.</b> Your keys were saved in Rocket, and I can’t tell you what happens to that copy after the shutdown. When the new host has worked for a few days, replace the most powerful ones, starting with the Stripe secret key. Rocket’s documentation says a new Stripe key goes in two places: in the app’s keys (on the new host, then publish again) and, if your app uses Supabase Edge Functions, in Supabase under Edge Functions, Secrets. Stripe says that after a rotation “both the old and new keys work for up to 7 days”. Do this with a developer: a wrong key stops payments. This can wait until after the shutdown.</li>
+      <li><b>Razorpay,</b> only after payments work on the new host: Rocket’s documentation gives the path Razorpay Dashboard, Applications, find Rocket, Revoke.</li>
+      <li><b>Rocket.</b> Cancel last, on the same Manage page. TechCrunch reports that Rocket no longer sells plans, so you can’t buy yours again.</li>
+    </ul>
+
+    <h2>What you lose anyway</h2>
+    <ul>
+      <li><b>The AI editor.</b> After the move, changes need a developer, or another AI tool that can work with a GitHub repository. Replit, one of the two destinations in Rocket’s guides, is itself an AI builder.</li>
+      <li><b>The version history inside Rocket.</b> Rocket’s documentation doesn’t say that the earlier versions are carried over to GitHub; assume they are not.</li>
+      <li><b>The buttons that change your database.</b> In Rocket, a Push to Supabase button applied database changes and server functions. After the move a developer does this in Supabase.</li>
+      <li><b>The visitor statistics built into Rocket.</b> Take screenshots of the numbers you want to keep.</li>
+      <li><b>For a mobile app:</b> the web link people open in a browser, and the Android builds that Rocket makes. Rocket’s documentation: “Mobile apps are always hosted on Rocket's Netlify account.”</li>
+    </ul>
+
+    <h2>The same five questions for any builder</h2>
+    <p>Other builders can close too. The list above can be reduced to five questions. You can answer them today for most builders.</p>
+    <ol class="check">
+      <li>Can you download your code today, and have you done it?</li>
+      <li>Is every secret key written down somewhere outside the builder?</li>
+      <li>Whose account holds the database: yours or the builder’s?</li>
+      <li>Who is the registered owner of the domain, and can you log in where it is registered?</li>
+      <li>If your app’s address changed tomorrow, what would stop working?</li>
+    </ol>
+    <p>“Is it yours?” is one of the five checks in <a href="../ai-app-five-checks/">my article for founders of AI-built apps</a>. There is also a shorter <a href="../vibe-coded-app-security-checklist/">checklist of 15 checks</a> you can tick off.</p>
+  </div>
+
+  <aside class="author">
+    <p>I’m Ivan, a DevOps engineer since 2019 and AWS Certified Solutions Architect – Associate. I haven’t run an app on Rocket; this list comes from its documentation. If you want someone to check your app after the move, send me its address. I’ll record a free 10-minute review of what can be seen from the outside.</p>
+    <a class="btn btn-red" href="../../ai-app-safety-check/#contact">Get a free 10-minute review</a>
+  </aside>
+
+  <section class="sources">
+    <h2>Sources</h2>
+    <p>All pages read on 5 December 2026.</p>
+    <ol>
+      <li>TechCrunch, <a href="https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/" rel="noopener">Rocket, an Indian rival to Lovable and Replit, is shutting down</a> (29 November 2026)</li>
+      <li>Rocket documentation, migration guides: <a href="https://docs.rocket.new/help/migrate-to-vercel/code-download" rel="noopener">with code download</a>, <a href="https://docs.rocket.new/help/migrate-to-vercel/github-sync" rel="noopener">with GitHub Sync to Vercel</a>, <a href="https://docs.rocket.new/help/migrate-to-replit/github-sync" rel="noopener">with GitHub Sync to Replit</a></li>
+      <li>Rocket documentation: <a href="https://docs.rocket.new/build/editor/code" rel="noopener">Code</a>, <a href="https://docs.rocket.new/build/editor/env-variables" rel="noopener">Environment variables</a>, <a href="https://docs.rocket.new/build/connectors/github/overview" rel="noopener">GitHub</a>, <a href="https://docs.rocket.new/build/connectors/github/code-sync" rel="noopener">Code sync</a>, <a href="https://docs.rocket.new/help/faq" rel="noopener">FAQs</a>, <a href="https://docs.rocket.new/build/connectors/supabase/overview" rel="noopener">Supabase</a>, <a href="https://docs.rocket.new/build/connectors/supabase/redirect-urls" rel="noopener">Redirect URLs</a>, <a href="https://docs.rocket.new/build/connectors/supabase/social-auth" rel="noopener">Social login</a>, <a href="https://docs.rocket.new/build/connectors/supabase/edge-functions" rel="noopener">Edge functions</a>, <a href="https://docs.rocket.new/build/connectors/stripe" rel="noopener">Stripe</a>, <a href="https://docs.rocket.new/build/connectors/razorpay" rel="noopener">Razorpay</a>, <a href="https://docs.rocket.new/build/connectors/netlify" rel="noopener">Netlify</a>, <a href="https://docs.rocket.new/build/launch-web/custom-domain" rel="noopener">Custom domain</a>, <a href="https://docs.rocket.new/build/launch-web/buy-domain" rel="noopener">Buy a domain</a>, <a href="https://docs.rocket.new/getting-started/workspace/subscription" rel="noopener">Subscription</a>, <a href="https://docs.rocket.new/build/launch-web/launch-your-site" rel="noopener">Launch your site</a>, <a href="https://docs.rocket.new/help/migrate-hosting" rel="noopener">Migrate hosting</a>, <a href="https://docs.rocket.new/build/launch-mobile/share-as-web-preview" rel="noopener">Share as web preview</a></li>
+      <li>Supabase documentation: <a href="https://supabase.com/docs/guides/platform/backups" rel="noopener">Database backups</a>, <a href="https://supabase.com/docs/guides/auth/redirect-urls" rel="noopener">Redirect URLs</a>, <a href="https://supabase.com/docs/guides/deployment/going-into-prod" rel="noopener">Production checklist</a>, <a href="https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration/manage-oauth-app-access" rel="noopener">Manage OAuth app access</a></li>
+      <li>Vercel documentation: <a href="https://vercel.com/docs/environment-variables" rel="noopener">Environment variables</a>, <a href="https://vercel.com/docs/domains/working-with-domains/add-a-domain" rel="noopener">Adding and configuring a custom domain</a></li>
+      <li>Stripe documentation: <a href="https://docs.stripe.com/webhooks" rel="noopener">Receive Stripe events in your webhook endpoint</a>, <a href="https://docs.stripe.com/refunds" rel="noopener">Refund and cancel payments</a>, <a href="https://docs.stripe.com/keys" rel="noopener">API keys</a> (rotating a key)</li>
+    </ol>
+  </section>
+  <nav class="more" aria-label="Read next">
+    <h2>Read next</h2>
+    <ul>
+      <li><a href="../ai-app-five-checks/">Your AI-built app has real customers. Five checks before something breaks.</a></li>
+      <li><a href="../vibe-coded-app-security-checklist/">Vibe-coded app security checklist: 15 checks you can do yourself</a></li>
+    </ul>
+  </nav>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="../../" class="logo"><b><span class="red">N</span>MY</b><small>AGENCY</small></a>
+    <span>© 2026 NMY Agency · <a href="../">Blog</a> · <a href="../../check/">Free check</a> · <a href="../../privacy.html">Privacy notice</a></span>
+    <p class="imprint">Ivan Nemyrovskyi, individual entrepreneur registered in Georgia · <a href="mailto:ivan.nemyrovskyi@nmy.agency">ivan.nemyrovskyi@nmy.agency</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supabase backup: what your plan keeps, what is your job</title>
+<meta name="description" content="Supabase backs up paid projects daily. Its price list says automatic backups are not included in the Free plan. What each plan keeps, and five things to do.">
+<link rel="canonical" href="https://nmy.agency/en/blog/supabase-backup/">
+<meta name="author" content="Ivan Nemyrovskyi">
+<meta property="og:title" content="Supabase backup: what your plan keeps, and what is still your job">
+<meta property="og:description" content="Daily backups come with the paid plans. What Free, Pro and Team keep, what a restore does, and five things to do this week.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NMY Agency">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://nmy.agency/en/blog/supabase-backup/">
+<meta property="og:image" content="https://nmy.agency/img/og-blog-supabase-backup.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-05">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="alternate" type="application/atom+xml" title="NMY Agency blog" href="https://nmy.agency/en/blog/feed.xml">
+<link rel="icon" href="/favicon.png">
+<link rel="preload" href="../../../fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../css/site.css?v=20261126">
+<link rel="stylesheet" href="../../../css/blog.css?v=20261207">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting",
+ "headline":"Supabase backup: what your plan keeps, and what is still your job",
+ "datePublished":"2026-12-05","dateModified":"2026-12-05",
+ "author":{"@type":"Person","name":"Ivan Nemyrovskyi","url":"https://nmy.agency/en/devops/"},
+ "publisher":{"@type":"Organization","name":"NMY Agency","url":"https://nmy.agency/"},
+ "image":"https://nmy.agency/img/og-blog-supabase-backup.jpg",
+ "mainEntityOfPage":"https://nmy.agency/en/blog/supabase-backup/"}
+</script>
+</head>
+<body class="bl">
+
+<header>
+  <div class="wrap nav">
+    <a href="../../" class="logo"><b><span class="red">N</span>MY</b><small>AGENCY</small></a>
+    <a class="btn btn-red" href="../../ai-app-safety-check/#contact">Get a free review</a>
+  </div>
+</header>
+
+<main>
+<article class="post">
+  <p class="b-label"><a href="../">Blog</a> · <b>5 Dec 2026</b> · 12 min read · Ivan Nemyrovskyi</p>
+  <h1 class="b-h1">Supabase backup: what your plan keeps. <span class="serif">And what is still your job.</span></h1>
+  <p class="lede">If your app keeps its data in a Supabase project of your own, the backups depend on the plan you pay for. On the paid plans Supabase makes a backup every day. For the Free plan its price list says automatic backups are “Not included in free”, and its documentation tells you to export the data yourself. On every plan the backup leaves out uploaded files, and a deleted project takes its backups with it. Below: what each plan keeps, what a restore does, and five things to do this week.</p>
+
+  <div class="post-body">
+    <ul class="b-stats">
+      <li><b>0</b>automatic backups included in the Free plan, by Supabase’s price list</li>
+      <li><b>7 days</b>of daily backups on the Pro plan</li>
+      <li><b>0</b>uploaded files inside a database backup, on any plan</li>
+    </ul>
+    <p>I’m a DevOps engineer. For this article I read Supabase’s documentation and price list as they were on 5 December 2026, and I quote them so you can check. I did not test the steps in a Supabase project. Two things that could bias this article: Supabase’s pages are written by Supabase, and I sell a safety check for apps like these.</p>
+
+    <h2>Is this about your app?</h2>
+    <p>Supabase is a service that gives an app its database, its sign-in and its file storage. The database is where the app keeps its records. This article is for you if you, or your developer, can log in at supabase.com and see your project there, in an organization you own. An organization is Supabase’s name for the account that holds your projects and pays the bill. That is the case if you connected your own Supabase project to an app builder such as Lovable, if you moved a Bolt database into your own Supabase account, or if a developer set the project up for you.</p>
+    <p>If your data is in Lovable’s built-in backend or in Bolt Database, those companies set the rules, not the plan described here. See <a href="../lovable-backup/">Lovable backup</a> and <a href="../bolt-backup/">Bolt backup</a>.</p>
+
+    <h2>What each plan keeps</h2>
+    <p>Supabase’s rule in one sentence: “We automatically back up all Pro, Team, and Enterprise Plan projects on a daily basis.” The Free plan is not in that list.</p>
+    <ul>
+      <li><b>Free.</b> The plan includes no automatic backups you can see or restore. The price list says “Not included in free”, and Supabase’s FAQ answers No to the question whether it backs up Free plan databases automatically. One Supabase help page says something different: Supabase is “currently taking up to 7 daily backups” of free projects, you can reach them only after upgrading to a paid plan, and it “might no longer make daily backups for free projects in the future”. Don’t plan around that. But if you have already lost data on the Free plan, ask Supabase before you give up. The documentation says: “We recommend that free tier plan projects regularly export their data using the Supabase CLI db dump command and maintain off-site backups.” The CLI is a tool that works by typed commands, so this is a job for a developer. Off-site means somewhere outside Supabase.</li>
+      <li><b>Pro</b>, from $25 a month. “Pro Plan projects can access the last 7 days of daily backups.”</li>
+      <li><b>Team.</b> The last 14 days.</li>
+      <li><b>Enterprise.</b> Up to 30 days.</li>
+    </ul>
+    <p>On the paid plans there is also an extra you pay for, Point-in-Time Recovery. It lets you go back to a chosen moment, not only to last night. The price list gives it as $100 a month for 7 days of history. One detail: “If you enable PITR, we will no longer take Daily Backups.” They are not needed, because PITR covers every moment. PITR is Supabase’s short name for it. It is charged per project, by the hour, and the spending limit of the Pro plan does not cap it.</p>
+    <p>A plan belongs to an organization, not to one project: “Each organization has its own subscription”. So a project is on the Free plan if its organization is.</p>
+
+    <h2>What no plan’s backup covers</h2>
+    <ul>
+      <li><b>Uploaded files.</b> Photos and documents that your customers upload are kept in Supabase’s file storage, not in the database. Supabase: “Database backups do not include objects you store via the Storage API, as the database only includes metadata about these objects.” Metadata is the list of file names. And: “Restoring an old backup does not restore objects you deleted after that backup.”</li>
+      <li><b>A deleted project.</b> “When you delete a project, we permanently remove all associated data, including any backups stored in S3. This action is irreversible, so consider it carefully before proceeding.” S3 is the storage where Supabase keeps the backups.</li>
+      <li><b>The hours since the last backup.</b> Supabase says it itself: “Even with daily backups, you could still lose a day's worth of data.”</li>
+      <li><b>A copy outside Supabase.</b> In newer projects the daily backups can be restored, but they can’t be downloaded as a file. Supabase’s help page on this says you “can still download backups via the Supabase CLI db dump command”. That is the same developer’s tool as on the Free plan.</li>
+    </ul>
+
+    <h2>What a restore does</h2>
+    <p>The list of backups is in the dashboard under Database, then Backups. Looking at the list changes nothing. Starting a restore does.</p>
+    <ul>
+      <li><b>It goes back in time for everyone.</b> Supabase tells you to choose the closest backup before the problem and to “consider how many days of data you might lose”. Everything your customers saved after that backup is gone from the restored database.</li>
+      <li><b>The app is offline while it runs.</b> “The project is inaccessible during this process, so plan for downtime beforehand.” How long? “Downtime depends on the size of the database”.</li>
+    </ul>
+    <p>There is a second way, and Supabase recommends it when you only need some lost records back: “Restoring to a new project is the safe way to get deleted rows back.” It builds a separate copy from a backup and leaves your live project alone. A developer then copies the missing records over. It is for paid plans only and needs the newer kind of backup. An older project first needs an upgrade of its database version. Supabase says that takes the project offline for a while and can change how things work, so it is a planned job for a developer. Supabase shows the cost before it starts. Three cautions from Supabase’s own pages:</p>
+    <ul>
+      <li>The copy is a working database. Scheduled jobs and outgoing calls stored in it “start running as soon as the restore completes”. Supabase says “There’s no way to exclude or pause them going into the restore”, and that a copy can send requests to your live app. If your app sends emails, takes payments or calls other services on a schedule, don’t use this route for a test. Supabase points developers to a manual restore with its command-line tool instead.</li>
+      <li>The copy is the database only. Supabase lists what it does not carry over, among them uploaded files, server functions, sign-in settings and keys.</li>
+      <li>The copy costs money while it exists, and it sits next to your live project in the dashboard. When you delete it, read the project name twice.</li>
+    </ul>
+
+    <h2>One more thing on the Free plan: pausing</h2>
+    <p>Supabase: “Supabase pauses Free Plan projects that show low activity over a 7-day period to save server resources.” A paused project means an app that can’t read or save its data. Supabase sends two emails to the project’s owner: a warning about a week before, and a notice when the project is paused. You can switch the project back on from the dashboard: “You can restore a paused project for up to 1 year after it was paused”.</p>
+    <p>So an app with few visitors can go offline. Supabase says the emails go to “the project owner” and does not say whether anyone else gets them. If the warning comes, opening the project in the dashboard counts as activity and prevents the pause. After a year the one-click restore is gone; Supabase says you can then still download the database backup and the uploaded files from the dashboard.</p>
+    <p>On the paid plans a project is not paused for low activity: “Paid projects cannot be paused and are not subject to pausing for inactivity.” Supabase can still restrict a paid project for an unpaid invoice or an expired card, so keep the billing email and the card current.</p>
+
+    <h2>Five things to do this week</h2>
+
+    <h3><span>1.</span> Find out your plan, and who the owner is</h3>
+    <p>Log in at supabase.com and open the billing page of your organization. It shows the plan. Then open the organization’s Team page and see who the owners are. Only look: the same page has a Leave team button. One owner should be an email address that belongs to your company and that someone reads, because the pause warning goes to “the project owner”.</p>
+    <p>If a freelancer created the project in their own organization, ask them now, while you are on good terms, to move it to an organization you create. Supabase describes this hand-over: you create an organization and invite the freelancer, they transfer the project, then they leave. The project keeps its data and its keys, so the published app keeps working. Invite the freelancer with the Developer role; Supabase says that is enough. If the project is on a paid plan, put your new organization on a paid plan before the move, from $25 a month: a move to a Free plan organization removes the paid extras, and the Backups page stops listing backups. After the move, Lovable may have to be connected to your new organization again before it can change the database. Bolt says it connects an account to one Supabase organization and that this can’t be changed later, so ask a developer before you move a project that Bolt works on. “A transfer has no undo”, and Supabase’s support does not decide ownership disputes.</p>
+
+    <h3><span>2.</span> On the Free plan with real customers? Decide this week</h3>
+    <p>You have two honest choices. Pay for the Pro plan: you get a daily backup, seven days back, and the project is no longer paused for low activity. The plan is paid per organization: $25 a month with one project included, and each further running project adds about $10 a month. If the organization also holds test projects, count them. Or stay on Free and have a developer set up a regular export. Supabase publishes a recipe that runs the export every night with GitHub Actions, a service that runs small scheduled jobs. As written, the recipe saves each export into the code storage on GitHub. Supabase warns on the same page that the export holds email addresses and password hashes, that anyone who can read that storage can read it, and that old copies stay in its history even after the file is deleted. For anything beyond a small private project it suggests a private storage bucket instead. Ask your developer to send the exports there.</p>
+    <p>My opinion: for an app with paying customers, $25 a month is less than one hour of a developer’s time. I would pay it.</p>
+
+    <h3><span>3.</span> Keep one copy outside Supabase, on any plan</h3>
+    <p>A paid plan protects you from a bad day inside the database. It does not protect you from a deleted project or from losing access to the account. Ask your developer for a regular export with the db dump command, stored somewhere you control. The file holds your customers’ personal data: keep it on a disk that needs a password, and don’t send it by email or chat.</p>
+    <p>The export needs the database password. If nobody has it, Supabase’s guide says to reset it, and Supabase warns: “A reset breaks existing connections that use the old password.” Ask your developer what uses that password before anyone resets it.</p>
+    <p>One thing you can do yourself today: Supabase’s documentation says the result of a query in the SQL Editor of the dashboard can be exported as a CSV file, a table that opens in a spreadsheet. It describes this for the list of users. That is one table at a time, not a full backup. Type only the query on Supabase’s page, <code>select * from auth.users;</code>, and nothing else: the SQL Editor runs anything you type on your live data, with full rights. The file holds email addresses and password hashes; keep it like the export above.</p>
+
+    <h3><span>4.</span> Copy the uploaded files</h3>
+    <p>They are not in the database backup. A few files you can download yourself from the Storage page of the dashboard. For many files Supabase recommends a file-transfer tool, which is a developer’s job. Ask for a copy of the files to be made on the same schedule as the export in step 3. Supabase also has a newer setting that keeps older versions of files, so a deletion can be undone. It is marked as an early test version and is off unless someone turned it on.</p>
+
+    <h3><span>5.</span> Try a restore once, the safe way</h3>
+    <p>A backup you have never restored may not work when you need it. On a paid plan, ask your developer to use Restore to a new project, with the three cautions above. Then open the copy and look for a record from yesterday. Delete the copy afterwards. On the Free plan the same test is done with your export: a developer loads it into a second, empty project, you look at the data, and the copy is deleted the same day. The Free plan allows two running projects per person; if both are in use, the developer can load the export into a test database on their own computer, and delete it the same day: it holds your customers’ data.</p>
+    <p>Also write down how long the restore took. It is a rough guide, not a promise: Supabase says only that the time depends on the size of the database.</p>
+
+    <h2>What the documentation can’t tell you</h2>
+    <p>How long a restore takes for your database. Whether your export loads without errors. Whether the person who set the project up still has the owner’s login. Only a test answers these.</p>
+    <p>“Can you get your data back?” is one of the five checks in my paid <a href="../../ai-app-safety-check/">safety check</a>. I load a copy of your database into a separate, new project in an account you own, compare it with your live data, tell you what loaded and what did not, and delete the copy. If the copy costs money, I tell you how much before I start, and I don’t promise that everything loads at the first attempt.</p>
+
+    <h2>A five-question check</h2>
+    <ol class="check">
+      <li>Which Supabase plan is your project on, and who is the owner?</li>
+      <li>When was the last backup or export made, and where is it?</li>
+      <li>Where is a copy of your customers’ uploaded files?</li>
+      <li>Has anyone ever restored a copy and looked at the data?</li>
+      <li>Who gets the email if Supabase is about to pause the project?</li>
+    </ol>
+    <p>More checks of this kind: <a href="../vibe-coded-app-security-checklist/">15 checks you can do yourself</a>.</p>
+  </div>
+
+  <aside class="author">
+    <p>I’m Ivan, a DevOps engineer since 2019 and AWS Certified Solutions Architect – Associate. This article comes from Supabase’s documentation; I did not test its steps in a Supabase project. Send me the address of your own app and I’ll record a free 10-minute video of what any visitor can see from the outside.</p>
+    <a class="btn btn-red" href="../../ai-app-safety-check/#contact">Get a free 10-minute review</a>
+  </aside>
+
+  <section class="sources">
+    <h2>Sources</h2>
+    <p>Supabase’s own pages, read on 5 December 2026.</p>
+    <ol>
+      <li><a href="https://supabase.com/docs/guides/platform/backups" rel="noopener">Database Backups</a> and <a href="https://supabase.com/docs/guides/platform/clone-project" rel="noopener">Restore to a new project</a></li>
+      <li><a href="https://supabase.com/pricing" rel="noopener">Pricing</a> and <a href="https://supabase.com/docs/guides/platform/billing-on-supabase" rel="noopener">Billing on Supabase</a></li>
+      <li><a href="https://supabase.com/docs/guides/platform/project-transfer" rel="noopener">Transfer a project</a> and <a href="https://supabase.com/kb/troubleshooting/will-backups-be-accessible-from-the-dashboard-immediately-after-upgrading-to-a-paid-plan-hXY4rs" rel="noopener">Will backups be accessible after upgrading</a></li>
+      <li><a href="https://supabase.com/kb/faqs/platform/free-plan-backups" rel="noopener">Free plan backups</a>, <a href="https://supabase.com/kb/troubleshooting/how-to-stop-pg_cron-jobs-from-running-on-a-restored-project-or-branch" rel="noopener">Stop pg_cron jobs on a restored project</a>, <a href="https://supabase.com/docs/guides/database/connecting-to-postgres" rel="noopener">Connecting to Postgres</a>, <a href="https://supabase.com/docs/guides/platform/upgrading" rel="noopener">Upgrading</a></li>
+      <li><a href="https://supabase.com/docs/guides/platform/free-project-pausing" rel="noopener">Project Pausing</a> and <a href="https://supabase.com/docs/guides/deployment/going-into-prod" rel="noopener">Production Checklist</a></li>
+      <li>For developers: <a href="https://supabase.com/docs/guides/deployment/ci/backups" rel="noopener">Automated backups using GitHub Actions</a>, <a href="https://supabase.com/docs/guides/platform/migrating-within-supabase/backup-restore" rel="noopener">Backup and Restore using the CLI</a> (with the section on storage objects), <a href="https://supabase.com/docs/guides/storage/management/download-objects" rel="noopener">Download objects</a>, <a href="https://supabase.com/kb/troubleshooting/download-logical-backups" rel="noopener">How to download logical backups</a></li>
+    </ol>
+  </section>
+  <nav class="more" aria-label="Read next">
+    <h2>Read next</h2>
+    <ul>
+      <li><a href="../lovable-backup/">Lovable backup: what it saves and what it doesn’t. And how to keep your own copy.</a></li>
+      <li><a href="../bolt-backup/">Bolt backup: your code has a history. Your customers’ data needs your own copy.</a></li>
+    </ul>
+  </nav>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="../../" class="logo"><b><span class="red">N</span>MY</b><small>AGENCY</small></a>
+    <span>© 2026 NMY Agency · <a href="../">Blog</a> · <a href="../../check/">Free check</a> · <a href="../../privacy.html">Privacy notice</a></span>
+    <p class="imprint">Not affiliated with Lovable, Replit, Bolt or Supabase.</p>
+    <p class="imprint">Ivan Nemyrovskyi, individual entrepreneur registered in Georgia · <a href="mailto:ivan.nemyrovskyi@nmy.agency">ivan.nemyrovskyi@nmy.agency</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

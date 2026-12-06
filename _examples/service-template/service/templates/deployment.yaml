@@ -1,0 +1,61 @@
+{{- $image := required "set image, for example registry.example.com/orders:1.0.0" .Values.image }}
+{{- if or (not (regexMatch ":[^/]+$" $image)) (hasSuffix ":latest" $image) }}
+{{- fail "image needs a version tag, and not :latest, so a rollback knows what to go back to" }}
+{{- end }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}
+  labels:
+    app: {{ .Release.Name }}
+spec:
+  replicas: {{ .Values.replicas }}
+  minReadySeconds: 5
+  strategy:
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}
+    spec:
+      terminationGracePeriodSeconds: {{ add .Values.shutdownPause .Values.longestRequest 5 }}
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: {{ .Release.Name }}
+          matchLabelKeys:
+            - pod-template-hash
+      containers:
+        - name: {{ .Release.Name }}
+          image: {{ $image }}
+          ports:
+            - containerPort: {{ .Values.port }}
+          {{- with .Values.env }}
+          env:
+            {{- range $name, $value := . }}
+            - name: {{ $name }}
+              value: {{ $value | quote }}
+            {{- end }}
+          {{- end }}
+          resources:
+            requests:
+              cpu: {{ .Values.cpu }}
+              memory: {{ .Values.memory }}
+          readinessProbe:
+            httpGet:
+              path: {{ .Values.readyPath }}
+              port: {{ .Values.port }}
+            periodSeconds: 5
+            failureThreshold: 2
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: {{ .Values.shutdownPause }}

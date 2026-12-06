@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bolt backup: what Bolt saves and how to keep your own copy</title>
+<meta name="description" content="Bolt keeps versions of your code. Its help centre describes no backup of the database, and a restore does not change your data. Five steps for your own copy.">
+<link rel="canonical" href="https://nmy.agency/en/blog/bolt-backup/">
+<meta name="author" content="Ivan Nemyrovskyi">
+<meta property="og:title" content="Bolt backup: your code has a history. Your customers’ data needs your own copy.">
+<meta property="og:description" content="Version history covers your code, not your records. What you can restore yourself, what you can’t, and five steps towards your own copy.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NMY Agency">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://nmy.agency/en/blog/bolt-backup/">
+<meta property="og:image" content="https://nmy.agency/img/og-blog-bolt-backup.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-05">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="alternate" type="application/atom+xml" title="NMY Agency blog" href="https://nmy.agency/en/blog/feed.xml">
+<link rel="icon" href="/favicon.png">
+<link rel="preload" href="../../../fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../css/site.css?v=20261126">
+<link rel="stylesheet" href="../../../css/blog.css?v=20261207">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting",
+ "headline":"Bolt backup: your code has a history. Your customers’ data needs your own copy.",
+ "datePublished":"2026-12-05","dateModified":"2026-12-05",
+ "author":{"@type":"Person","name":"Ivan Nemyrovskyi","url":"https://nmy.agency/en/devops/"},
+ "publisher":{"@type":"Organization","name":"NMY Agency","url":"https://nmy.agency/"},
+ "image":"https://nmy.agency/img/og-blog-bolt-backup.jpg",
+ "mainEntityOfPage":"https://nmy.agency/en/blog/bolt-backup/"}
+</script>
+</head>
+<body class="bl">
+
+<header>
+  <div class="wrap nav">
+    <a href="../../" class="logo"><b><span class="red">N</span>MY</b><small>AGENCY</small></a>
+    <a class="btn btn-red" href="../../ai-app-safety-check/#contact">Get a free review</a>
+  </div>
+</header>
+
+<main>
+<article class="post">
+  <p class="b-label"><a href="../">Blog</a> · <b>5 Dec 2026</b> · 14 min read · Ivan Nemyrovskyi</p>
+  <h1 class="b-h1">Bolt backup: your code has a history. <span class="serif">Your customers’ data needs your own copy.</span></h1>
+  <p class="lede">Bolt saves a version of your project after every prompt, and you can go back to an earlier one. That history covers your code. It does not cover the records in your database: Bolt says a restore “will not change your current Bolt or Supabase databases”. On 5 December 2026 I searched all 110 pages of Bolt’s help centre and found no page that describes a backup of the database. Below: what you can restore yourself, what you can’t, and five steps towards your own copy.</p>
+
+  <div class="post-body">
+    <ul class="b-stats">
+      <li><b>1</b>thing you can restore yourself in Bolt: your code</li>
+      <li><b>0</b>of the 110 help pages describe a backup of the database</li>
+      <li><b>0</b>ways to restore a deleted project and its database</li>
+    </ul>
+    <h2>In short</h2>
+    <ol class="check">
+      <li>Version history brings back your code. It does not bring back the records in your database.</li>
+      <li>Bolt’s help centre describes no backup of the database that you can restore yourself.</li>
+      <li>Once a week: export every table that holds customer data, and open the file.</li>
+      <li>Ask Bolt in writing whether it can restore your database. The questions are below.</li>
+    </ol>
+    <p>I’m a DevOps engineer. I haven’t built or run an app on Bolt, and I have not tested these steps on one. The facts below come from Bolt’s help centre as it reads on 5 December 2026, and I quote it so you can check. The order and the warnings are my own judgment. If a button has moved, the links at the end go to the current pages.</p>
+    <p><b>What Bolt says in other places.</b> Bolt’s trust centre, a page about its security, says: “Databases are encrypted at rest and regularly backed up to ensure data availability and integrity.” It states two targets, which it calls objectives: after a disaster, to lose no more than 24 hours of data and to be running again within 24 hours. It says backups cover “all scoped data” and does not say what is in scope. So it does not say whether this covers your Bolt Database, or whether Bolt will bring your data back if you delete it by mistake. Supabase, which runs the database for Bolt, wrote when Bolt’s built-in backend launched that such projects come with “backups built in”. None of these pages says how the owner of a Bolt Database asks for a restore.</p>
+    <p>Bolt’s terms of service, in the part about suspending and closing accounts, put the duty on you: “you are solely responsible for maintaining your own independent backups of your User Content”. The same part promises 30 days to export your content if Bolt closes your account without cause. The section “Ask Bolt in writing” below says what to ask.</p>
+    <p>Bolt deserves credit for three things. It says on several help pages that a restore does not change the database. Its own blog advises: “If a change will touch your data, export or back up the data first.” And before it deletes a project with a database, it asks you to type the project’s name and offers a button called “Export project first”. Bolt describes that button as a download of the project. No page says it includes the records in the database, so export your tables (step 1) before you delete anything.</p>
+    <p>First, two terms. The database is where your app keeps its records, in tables; a table is like one sheet of a spreadsheet. A restore means going back to a saved version. This article is about Bolt Database, the built-in one, which the help centre says is powered by Supabase, a database service. If your database is already in your own Supabase account, skip the claim in step 5: the last paragraph of that step describes the Supabase backups that apply to you.</p>
+
+    <h2>What you can restore yourself: your code</h2>
+    <p>Bolt’s pages describe five ways to go back. All five are about your project files.</p>
+    <ul>
+      <li><b>Version history.</b> “Bolt automatically saves a version of your project after every prompt that processes.” Click Version history (the clock icon), pick a version, look at the preview, and click Restore this version.</li>
+      <li><b>The chat.</b> Scroll up in the chat and restore a version from there.</li>
+      <li><b>Backups in Project settings.</b> Click Load next to a dated backup. Bolt says this “creates a duplicate of your project using the backup, without affecting the current version”.</li>
+      <li><b>A download.</b> Click the project title, then Download. You get “a zipped folder of your project files”. This works on a computer, not on a phone.</li>
+      <li><b>GitHub.</b> GitHub is a website that stores code. Bolt can keep a copy of your code there, in a folder called a repository. “The repository starts as private.”</li>
+    </ul>
+
+    <h2>What a restore does not touch: your data</h2>
+    <p>Bolt says it in one sentence: “Restoring to an earlier project version will not change your current Bolt or Supabase databases.” Its troubleshooting page repeats it: a restore “only affects your project code”. Server functions that Bolt has already deployed are not rolled back either.</p>
+    <p>So after a restore your code is from yesterday and your database is from today. If the change you are undoing also changed the tables, the code may expect tables that the database no longer has, and the app can show errors. Bolt’s pages don’t describe that case.</p>
+    <p>Three more things do not give you a copy of your customers’ records.</p>
+    <ul>
+      <li><b>Duplicating a project.</b> “Bolt creates a new database for the duplicate project. The copy gets the same tables you set up, and any starter data that was included when those tables were created.” Starter data means sample rows. Your customers’ records stay in the original.</li>
+      <li><b>The downloaded zip and GitHub.</b> They hold project files, not the records in the database.</li>
+      <li><b>Deleting a project.</b> “Deleting a project permanently removes the project and all its data, including your chat history, project files, and database.” And: “Deleting a project is permanent. You can't restore it later.”</li>
+    </ul>
+
+    <h2>Places where data can be removed</h2>
+    <ul>
+      <li><b>A prompt.</b> Tables are changed in the chat: “To create or change a table, ask Bolt.” Bolt’s pages don’t say what happens to the rows already in a table when Bolt changes it. Its blog says to export first.</li>
+      <li><b>The Delete button in a table.</b> When you select rows, Delete and Export appear in the same place, above the top-right corner of the table.</li>
+      <li><b>The Query button.</b> Bolt’s own description: “You can run any SQL statement here, including statements that change or delete data.” SQL is the language of database commands.</li>
+      <li><b>User Management.</b> This screen lists the people who signed up for your app. Bolt’s page lists what you can do there, including “Create and delete users”.</li>
+      <li><b>Connecting another database.</b> “If your project already has a Bolt Database, connecting a Supabase database replaces the connection, which may cause data loss.”</li>
+      <li><b>Deleting a team or an account.</b> “Deleting a team permanently deletes all projects created within it.” And: “Deleting your account happens right away and can't be undone.”</li>
+    </ul>
+    <p>Check who can do these things. Bolt: “Editors, Co-owners, and team Admins can add, edit, and delete rows, and run queries that change data.”</p>
+    <p>One note on Bolt’s security audit, so that this list doesn’t scare you away from it. Bolt writes: “To fix security issues, Bolt makes changes to your project's code or database.” Bolt’s pages don’t say exactly what a fix changes in the database, or how to undo a fix made there. What the audit looks at is access: who can see and change data, sign-in, keys. No page says a fix deletes records, and no page promises that it won’t. So export first (step 1), then run it.</p>
+    <p>The full audit is on paid plans. Start it with the Run security audit button in the Publish menu, which Bolt says uses no tokens; asking for an audit in the chat does use them. On all plans there is a smaller check of the database only, on the Security page of the database settings.</p>
+
+    <h2>A routine for your own copy</h2>
+
+    <h3><span>1.</span> Export every table that holds customer data</h3>
+    <p>You need a computer: Bolt says the database is among the features that “aren't available on mobile”. And you need to be the owner or an Editor; a Viewer can’t export.</p>
+    <p>Click the database icon at the top of the screen and open a table. If a filter is on, remove it. Select the checkbox in the header row: Bolt says it selects all rows. Now a click on Delete would remove every row, and Bolt’s page does not say that it asks you to confirm. Move slowly. Click Export and choose CSV. A CSV file is a plain list that any spreadsheet program opens.</p>
+    <p>Open the file and compare the number of rows with the number Bolt shows for that table in the Tables list. The file probably has one extra line at the top with the column names. If the numbers still differ, the export is incomplete: ask Bolt support or a developer. Bolt’s pages don’t say whether the checkbox also includes rows that are not on the screen, so this comparison matters. Repeat for each table with customer data.</p>
+    <p>Three limits. The people who signed up for your app are listed under User Management, not in Tables, and Bolt’s page describes no export for that list. A CSV file is a copy you can read, not a way back: Bolt’s pages describe no button that loads a CSV file into a table. And the export holds rows only. The rules that decide who may read each table, and your sign-in settings (Google sign-in, email templates, redirect addresses), are not in the file, and Bolt’s pages describe no export for them. My suggestion: take screenshots of the Authentication screen and of View Policies for each table.</p>
+
+    <h3><span>2.</span> Find out where your uploaded files are</h3>
+    <p>If your customers upload photos or documents, those files are in storage buckets (Bolt’s name for the folders that hold uploaded files), not in a table. Bolt’s help centre states a limit here: “At this time, Bolt lets you view the storage buckets you create through prompts, but it does not yet support viewing or managing individual files.” The page describes no way to download them. Ask Bolt support or a developer how to copy them out, and do it before you need them.</p>
+
+    <h3><span>3.</span> Keep the code outside Bolt</h3>
+    <p>Download the zip once a month, or connect GitHub and leave the repository private. Never put exported customer data into the repository. Your project can also have a file called <code>.env</code>; Bolt says it “can hold sensitive values”. So keep the zip and the repository private too.</p>
+
+    <h3><span>4.</span> List your secrets</h3>
+    <p>Secrets are the keys and passwords your app uses to reach services such as Stripe. They are not in the zip: Bolt says it “never writes that value into your project's files”. You can’t copy the values out either: “Once you create a secret, Bolt doesn't show its value again to anyone”. So write down the name of each secret and which service issued it. Don’t click Delete in that list. On the day you need a value, you create a new key at that service.</p>
+
+    <h3><span>5.</span> Decide whether to move the database into your own account</h3>
+    <p>This step can give your data a backup that the provider describes in writing, but only if you pay for a Supabase plan. It is a bigger decision than the other four. On a Pro or Teams plan of Bolt you can claim the database: “Claiming your database moves an existing Bolt Database, including its data, to your Supabase account.”</p>
+    <p>Three warnings before you do it.</p>
+    <ul>
+      <li>The Advanced tab has several buttons: Connect, Restart and Claim. Click Claim. Don’t click Connect on that tab: connecting another database “may cause data loss”. Before the claim, Bolt asks you to link your Supabase account once, under Account settings, Applications. The Connect button there is a different one, and you need it.</li>
+      <li>“To claim your database, you need to be an owner of the Supabase organization you connected to Bolt.” And Bolt connects to one organization only: “you can't change which organization is connected later”. Supabase bills per organization and says: “Each project you launch increases your monthly Compute costs.” So decide first which organization will be the paid one.</li>
+      <li>You cannot undo it: “Bolt can't move a Supabase database back to Bolt Database, so choose Supabase only if you know you need it.”</li>
+    </ul>
+    <p>After the claim, Supabase’s rules apply; I describe them in <a href="../supabase-backup/">Supabase backup</a>. Supabase makes daily backups on its paid plans: “Pro Plan projects can access the last 7 days of daily backups.” For its free plan it recommends that you “regularly export” the data yourself. Bolt warns that on that plan “Supabase pauses databases after a week of low activity”. It names a second change there: the check that stops users from choosing a password already found in a data breach “turns off for Supabase free-plan users and stays on for Supabase Pro users”. Supabase’s backups also “do not include objects you store via the Storage API”, which means uploaded files. If you take this step, do step 1 first. Deleting the Bolt project works differently for such a database: “If you manage your database in Supabase, Bolt removes the connection to your project, but the database itself isn't affected.”</p>
+
+    <p><b>Keep the exports safe.</b> They hold your customers’ personal data. Keep them on a disk that needs a password to read. Don’t send them by email or chat. Keep the newest two or three copies and one copy from each month, and delete the rest.</p>
+    <p>Put step 1 in your calendar. Once a week is a reasonable start: if you ever need your own copy, it is at most a week old.</p>
+
+    <h2>Two things that stop a Bolt app without losing data</h2>
+    <ul>
+      <li><b>A paused database.</b> “If your Bolt Database has low usage for six days or more, Bolt can automatically pause it to conserve resources.” It comes back when you open the project in Bolt. Bolt adds: “Databases in live Bolt-hosted projects aren't paused for inactivity.” A project published through Netlify, another hosting service, can be paused.</li>
+      <li><b>The traffic limit of the Free plan.</b> “Free plan sites stop serving content once they hit their monthly data limits.” They stay offline until the next billing period starts.</li>
+    </ul>
+
+    <h2>Ask Bolt in writing</h2>
+    <p>The help centre does not say, so ask Bolt. Four questions are enough:</p>
+    <ul>
+      <li>Your trust centre says databases are regularly backed up. Does that include my Bolt Database?</li>
+      <li>If I delete rows by mistake, can you restore them? From how many days back?</li>
+      <li>How long does a restore take?</li>
+      <li>How can I export the list of people who signed up for my app, and my uploaded files?</li>
+    </ul>
+    <p>Where to ask depends on your plan. Bolt: “Email support for product and technical questions is only available to paid plan users”. On the Free plan Bolt offers no email support, only its community on Discord, a chat app, where other users answer. An answer from another user is not Bolt’s answer; for a written answer from Bolt you need a paid plan. Keep the answer you get. If the answer is no, steps 1 and 5 are your only backup.</p>
+
+    <h2>Check that your copy can be read</h2>
+    <p>A copy you have never opened may be empty. For the CSV files, the check is opening them and comparing the number of rows. For a database in your own Supabase account, the check is what Supabase calls Restore to a new project: it builds a second, separate copy from a backup, and you look at the data there. Supabase offers it on paid plans and shows the cost before it starts. Three cautions from Supabase’s own pages.</p>
+    <ul>
+      <li>The copy is a working database. Scheduled jobs and outgoing calls stored in it “start running as soon as the restore completes”. If your app sends emails or takes payments on a schedule, ask a developer first.</li>
+      <li>The copy holds tables and user accounts, not uploaded files.</li>
+      <li>The copy costs money while it exists. When you delete it, read the project name twice: it sits next to your live project. Supabase says deleting a project removes “all associated data, including any backups stored in S3”, and: “This action is irreversible”.</li>
+    </ul>
+    <p>“Can you get your data back?” is one of the five checks in my paid <a href="../../ai-app-safety-check/">safety check</a>. I have not run this check on a Bolt app. With Bolt Database it may be limited to your exports, unless you claim the database first. I would start with the questions to Bolt above and tell you what I could and could not confirm.</p>
+
+    <h2>A five-question check</h2>
+    <ol class="check">
+      <li>When did you last export your customer table and open the file?</li>
+      <li>Where are your customers’ uploaded files, outside Bolt?</li>
+      <li>Who can delete rows or run queries in your project?</li>
+      <li>Is your code in GitHub or in a zip on your own computer?</li>
+      <li>Has Bolt told you in writing whether it can restore your database?</li>
+    </ol>
+    <p>More checks of this kind: <a href="../vibe-coded-app-security-checklist/">15 checks you can do yourself</a>. The same questions for Lovable: <a href="../lovable-backup/">Lovable backup</a>.</p>
+  </div>
+
+  <aside class="author">
+    <p>I’m Ivan, a DevOps engineer since 2019 and AWS Certified Solutions Architect – Associate. I haven’t run an app on Bolt; this article comes from its help centre. Send me the address of your own app and I’ll record a free 10-minute video of what any visitor can see from the outside.</p>
+    <a class="btn btn-red" href="../../ai-app-safety-check/#contact">Get a free 10-minute review</a>
+  </aside>
+
+  <section class="sources">
+    <h2>Sources</h2>
+    <p>Read on 5 December 2026.</p>
+    <ol>
+      <li>Bolt help centre: <a href="https://support.bolt.new/managing-projects/rollback-backup" rel="noopener">Backups, restore, and version history</a>, <a href="https://support.bolt.new/settings/project-settings" rel="noopener">Project settings</a>, <a href="https://support.bolt.new/managing-projects/projects-files" rel="noopener">Manage your projects</a> (duplicate and delete), <a href="https://support.bolt.new/integrations/git" rel="noopener">GitHub for version control</a>, <a href="https://support.bolt.new/reference/faq" rel="noopener">FAQs</a>, <a href="https://support.bolt.new/troubleshooting/issues" rel="noopener">Bolt issues</a>, <a href="https://support.bolt.new/reference/supported-technologies" rel="noopener">Supported technologies</a></li>
+      <li>Bolt help centre: <a href="https://support.bolt.new/bolt-cloud/database" rel="noopener">Bolt Database</a>, <a href="https://support.bolt.new/bolt-cloud/database/tables" rel="noopener">Database tables</a>, <a href="https://support.bolt.new/bolt-cloud/database/user-management" rel="noopener">User management</a>, <a href="https://support.bolt.new/bolt-cloud/database/file-storage" rel="noopener">File storage</a>, <a href="https://support.bolt.new/bolt-cloud/database/secrets" rel="noopener">Secrets</a>, <a href="https://support.bolt.new/bolt-cloud/database/authentication" rel="noopener">Database authentication settings</a>, <a href="https://support.bolt.new/bolt-cloud/database/security" rel="noopener">Database security settings</a>, <a href="https://support.bolt.new/bolt-cloud/database/advanced" rel="noopener">Advanced database settings</a>, <a href="https://support.bolt.new/integrations/supabase" rel="noopener">Supabase for databases</a>, <a href="https://support.bolt.new/building/security" rel="noopener">Check your project’s security</a>, <a href="https://support.bolt.new/bolt-cloud/hosting/plans" rel="noopener">Hosting plans</a>, <a href="https://support.bolt.new/teams/manage-team" rel="noopener">Manage your team</a>, <a href="https://support.bolt.new/account/account-management" rel="noopener">Account management</a>, <a href="https://support.bolt.new/troubleshooting/contact-support" rel="noopener">Contact support</a></li>
+      <li>The list of all help pages I searched: <a href="https://support.bolt.new/llms.txt" rel="noopener">support.bolt.new/llms.txt</a></li>
+      <li>Bolt outside the help centre: <a href="https://trust.bolt.new/" rel="noopener">trust centre</a>, <a href="https://stackblitz.com/terms-of-service" rel="noopener">terms of service</a> (section 1.2), and the blog post <a href="https://bolt.new/blog/ai-app-building-tips-non-developers" rel="noopener">AI app building tips for non-developers</a></li>
+      <li>Supabase documentation: <a href="https://supabase.com/docs/guides/platform/backups" rel="noopener">Database backups</a> <a href="https://supabase.com/docs/guides/platform/clone-project" rel="noopener">Restore to a new project</a> and <a href="https://supabase.com/docs/guides/platform/billing-on-supabase" rel="noopener">Billing on Supabase</a>; Supabase blog, <a href="https://supabase.com/blog/bolt-cloud-launch" rel="noopener">Enterprise speed, enterprise standards with Bolt Cloud + Supabase</a> (30 September 2025)</li>
+    </ol>
+  </section>
+  <nav class="more" aria-label="Read next">
+    <h2>Read next</h2>
+    <ul>
+      <li><a href="../vibe-coded-app-security-checklist/">Vibe-coded app security checklist: 15 checks you can do yourself</a></li>
+      <li><a href="../lovable-backup/">Lovable backup: what it saves and what it doesn’t. And how to keep your own copy.</a></li>
+    </ul>
+  </nav>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="../../" class="logo"><b><span class="red">N</span>MY</b><small>AGENCY</small></a>
+    <span>© 2026 NMY Agency · <a href="../">Blog</a> · <a href="../../check/">Free check</a> · <a href="../../privacy.html">Privacy notice</a></span>
+    <p class="imprint">Not affiliated with Lovable, Replit, Bolt or Supabase.</p>
+    <p class="imprint">Ivan Nemyrovskyi, individual entrepreneur registered in Georgia · <a href="mailto:ivan.nemyrovskyi@nmy.agency">ivan.nemyrovskyi@nmy.agency</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

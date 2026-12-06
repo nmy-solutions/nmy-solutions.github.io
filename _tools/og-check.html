@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- Template of img/og-check.jpg (link preview for /en/check/, 1200x630). Not published. Render:
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --window-size=1200,630 --virtual-time-budget=3000 --screenshot=og.png _tools/og-check.html
+  sips -s format jpeg -s formatOptions 86 og.png --out img/og-check.jpg
+Facebook caches the image by URL: after changing the text, save under a new file name. -->
+<html lang="en">
+<meta charset="utf-8">
+<style>
+@font-face{font-family:A;src:url(../fonts/anton-latin.woff2) format("woff2")}
+@font-face{font-family:S;font-style:italic;src:url(../fonts/instrument-serif-italic-latin.woff2) format("woff2")}
+@font-face{font-family:M;font-weight:700 900;src:url(../fonts/montserrat-latin.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0}
+body{position:relative;width:1200px;height:630px;padding:56px 64px;overflow:hidden;background:#0a0a0b;color:#f2f2f0;font-family:M,sans-serif;display:flex;flex-direction:column}
+img{position:absolute;top:0;right:-120px;height:100%;width:auto}
+body::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#0a0a0b 40%,rgba(10,10,11,.6) 70%,rgba(10,10,11,.1))}
+body>*:not(img){position:relative;z-index:2}
+.logo{display:flex;align-items:baseline;gap:8px}
+.logo b{font:900 44px/1 M;letter-spacing:-.03em}
+.logo small{font:800 15px/1 M;letter-spacing:.22em;color:#a6a6ad}
+.red{color:#e11d2a}
+h1{margin-top:auto;font:400 104px/.92 A;text-transform:uppercase}
+.tag{margin-top:40px;font:800 15px/1 M;letter-spacing:.22em;text-transform:uppercase;color:#a6a6ad}
+h1 span{color:#ff3b3b}
+p{margin-top:12px;font:italic 400 50px/1.05 S;color:#e7e7e3}
+.fuse{position:relative;height:2px;margin-top:44px;background:linear-gradient(90deg,#ff3b3b,rgba(255,59,59,.3))}
+.fuse i{position:absolute;top:-6px;left:68%;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px #ff3b3b,0 0 28px 8px rgba(255,59,59,.55)}
+</style>
+<img src="../img/devops/rack-1600.webp" alt="">
+<div class="logo"><b><span class="red">N</span>MY</b><small>AGENCY</small></div>
+<p class="tag">Free check · 20 questions · 5 minutes</p>
+<h1>Will your app survive <span>a bad day?</span></h1>
+<p>Releases, data, alerts, costs and ownership.</p>
+<div class="fuse"><i></i></div>
+</html>

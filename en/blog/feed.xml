@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>NMY Agency blog: notes from production</title>
+  <link href="https://nmy.agency/en/blog/"/>
+  <link rel="self" type="application/atom+xml" href="https://nmy.agency/en/blog/feed.xml"/>
+  <id>https://nmy.agency/en/blog/</id>
+  <updated>2026-12-05T00:00:00Z</updated>
+  <author><name>Ivan Nemyrovskyi</name></author>
+  <entry>
+    <title>Vibe-coded app security checklist: 15 checks you can do yourself</title>
+    <link href="https://nmy.agency/en/blog/vibe-coded-app-security-checklist/"/>
+    <id>https://nmy.agency/en/blog/vibe-coded-app-security-checklist/</id>
+    <published>2026-12-05T00:00:00Z</published>
+    <updated>2026-12-05T00:00:00Z</updated>
+    <summary>Built an app with Lovable, Replit or Bolt? Fifteen checks in five groups: who can read your data, backups, safe changes, alerts and ownership. Tick them off or print.</summary>
+  </entry>
+  <entry>
+    <title>Supabase backup: what your plan keeps, and what is still your job</title>
+    <link href="https://nmy.agency/en/blog/supabase-backup/"/>
+    <id>https://nmy.agency/en/blog/supabase-backup/</id>
+    <published>2026-12-05T00:00:00Z</published>
+    <updated>2026-12-05T00:00:00Z</updated>
+    <summary>Supabase backs up paid projects daily. Its price list says automatic backups are not included in the Free plan. What each plan keeps, and five things to do.</summary>
+  </entry>
+  <entry>
+    <title>Rocket.new shuts down on 31 December 2026. A checklist for moving your app out.</title>
+    <link href="https://nmy.agency/en/blog/rocket-shutdown-checklist/"/>
+    <id>https://nmy.agency/en/blog/rocket-shutdown-checklist/</id>
+    <published>2026-12-05T00:00:00Z</published>
+    <updated>2026-12-05T00:00:00Z</updated>
+    <summary>Rocket.new says it will close on 31 December 2026. What to download, which keys to copy by hand, and what to check after the move.</summary>
+  </entry>
+  <entry>
+    <title>Lovable backup: what it saves, what it doesn’t, and how to keep your own copy</title>
+    <link href="https://nmy.agency/en/blog/lovable-backup/"/>
+    <id>https://nmy.agency/en/blog/lovable-backup/</id>
+    <published>2026-12-05T00:00:00Z</published>
+    <updated>2026-12-05T00:00:00Z</updated>
+    <summary>A daily Lovable backup covers the database only and is kept up to about 14 days. Files, secrets and sign-in settings are not in it. Five steps for your own copy.</summary>
+  </entry>
+  <entry>
+    <title>Bolt backup: your code has a history. Your customers’ data needs your own copy.</title>
+    <link href="https://nmy.agency/en/blog/bolt-backup/"/>
+    <id>https://nmy.agency/en/blog/bolt-backup/</id>
+    <published>2026-12-05T00:00:00Z</published>
+    <updated>2026-12-05T00:00:00Z</updated>
+    <summary>Bolt keeps versions of your code. Its help centre describes no backup of the database, and a restore does not change your data. Five steps for your own copy.</summary>
+  </entry>
+  <entry>
+    <title>Your AI-built app has real customers. Five checks before something breaks.</title>
+    <link href="https://nmy.agency/en/blog/ai-app-five-checks/"/>
+    <id>https://nmy.agency/en/blog/ai-app-five-checks/</id>
+    <published>2026-12-05T00:00:00Z</published>
+    <updated>2026-12-05T00:00:00Z</updated>
+    <summary>Built with Lovable, Replit or Bolt? Five checks for this week: who can read customer data, whether backups restore, what happens if the builder closes.</summary>
+  </entry>
+</feed>

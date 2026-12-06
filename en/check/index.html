@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Will your app survive a bad day? A 20-question check — NMY Agency</title>
+<meta name="description" content="Twenty yes-or-no questions about releases, backups, alerts, costs and ownership. Five minutes, free, and your answers stay in your browser.">
+<link rel="canonical" href="https://nmy.agency/en/check/">
+<meta property="og:title" content="Will your app survive a bad day? A 20-question check">
+<meta property="og:description" content="Twenty yes-or-no questions about releases, backups, alerts, costs and ownership. Five minutes, free, and your answers stay in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NMY Agency">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://nmy.agency/en/check/">
+<meta property="og:image" content="https://nmy.agency/img/og-check.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="/favicon.png">
+<link rel="preload" href="../../fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/site.css?v=20261126">
+<link rel="stylesheet" href="../../css/devops.css?v=20261206">
+<link rel="stylesheet" href="../../css/check.css?v=20261205">
+</head>
+<body class="dv">
+
+<header>
+  <div class="wrap nav">
+    <a href="../" class="logo"><b><span class="red">N</span>MY</b><small>AGENCY</small></a>
+    <a class="btn" href="#result">See my result</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="c-top">
+  <div class="wrap">
+    <p class="d-label"><b>Free check</b> / 5 minutes</p>
+    <h1>Will your app survive <span class="hot nw">a bad day?</span></h1>
+    <p class="d-lead">Twenty yes-or-no questions about releases, data, alerts, costs and ownership. Answer for the product your customers use today. “Not sure” counts as “no”, because not knowing is the finding.</p>
+    <p class="d-note">Your answers stay in your browser. Nothing is sent unless you press the button at the end. Built your app with Lovable or Replit? <a href="../blog/ai-app-five-checks/">Start with these five checks instead</a>.</p>
+  </div>
+</section>
+
+<section class="quiz">
+  <div class="wrap" id="quiz">
+    <div class="q-group" data-name="Releases" data-link="../blog/zero-downtime-kubernetes/" data-linktext="the five settings for releases without downtime">
+      <h2><b>01</b> / Releases</h2>
+      <div class="q-list">
+      <div class="q" role="radiogroup" aria-labelledby="q1">
+        <p id="q1"><b>01</b>Can you release a change without anyone logging in to a server by hand?</p>
+        <div class="a">
+          <label><input type="radio" name="q1" value="yes"><span>Yes</span></label>
+          <label><input type="radio" name="q1" value="no"><span>No</span></label>
+          <label><input type="radio" name="q1" value="unsure"><span>Not sure</span></label>
+        </div>
+      </div>
+      <div class="q" role="radiogroup" aria-labelledby="q2">
+        <p id="q2"><b>02</b>Does every change go through automatic tests before it reaches customers?</p>
+        <div class="a">
+          <label><input type="radio" name="q2" value="yes"><span>Yes</span></label>
+          <label><input type="radio" name="q2" value="no"><span>No</span></label>
+          <label><input type="radio" name="q2" value="unsure"><span>Not sure</span></label>
+        </div>
+      </div>
+      <div class="q" role="radiogroup" aria-labelledby="q3">
+        <p id="q3"><b>03</b>Do releases go out without the app going down, even for a minute?</p>
+        <div class="a">
+          <label><input type="radio" name="q3" value="yes"><span>Yes</span></label>
+          <label><input type="radio" name="q3" value="no"><span>No</span></label>
+          <label><input type="radio" name="q3" value="unsure"><span>Not sure</span></label>
+        </div>
+      </div>
+      <div class="q" role="radiogroup" aria-labelledby="q4">
+        <p id="q4"><b>04</b>Can you go back to the previous version within five minutes?</p>
+        <div class="a">
+          <label><input type="radio" name="q4" value="yes"><span>Yes</span></label>
+          <label><input type="radio" name="q4" value="no"><span>No</span></label>
+          <label><input type="radio" name="q4" value="unsure"><span>Not sure</span></label>
+        </div>
+      </div>
+      <div class="q" role="radiogroup" aria-labelledby="q5">
+        <p id="q5"><b>05</b>Have you gone back to a previous version on purpose in the last six months?</p>
+        <div class="a">
+          <label><input type="radio" name="q5" value="yes"><span>Yes</span></label>
+          <label><input type="radio" name="q5" value="no"><span>No</span></label>
+          <label><input type="radio" name="q5" value="unsure"><span>Not sure</span></label>
+        </div>
+      </div>
+      </div>
+    </div>
+    <div class="q-group" data-name="Data" data-link="../blog/gitlab-backups/" data-linktext="five rules that make a backup real">
+      <h2><b>02</b> / Data</h2>
+      <div class="q-list">
+      <div class="q" role="radiogroup" aria-labelledby="q6">
+        <p id="q6"><b>06</b>Is the database backed up automatically every day?</p>
+        <div class="a">
+          <label><input type="radio" name="q6" value="yes"><span>Yes</span></label>
+          <label><input type="radio" name="q6" value="no"><span>No</span></label>
+          <label><input type="radio" name="q6" value="unsure"><span>Not sure</span></label>
+        </div>
+      </div>
+      <div class="q" role="radiogroup" aria-labelledby="q7">
+        <p id="q7"><b>07</b>Has someone restored a backup and looked at the data in the last three months?</p>
+        <div class="a">
+          <label><input type="radio" name="q7" value="yes"><span>Yes</span></label>
+          <label><input type="radio" name="q7" value="no"><span>No</span></label>
+          <label><input type="radio" name="q7" value="unsure"><span>Not sure</span></label>
+        </div>
+      </div>
+      <div class="q" role="radiogroup" aria-labelledby="q8">
+        <p id="q8"><b>08</b>Would you get a message if tonight’s backup didn’t run?</p>
+        <div class="a">
+          <label><input type="radio" name="q8" value="yes"><span>Yes</span></label>
+          <label><input type="radio" name="q8" value="no"><span>No</span></label>
+          <label><input type="radio" name="q8" value="unsure"><span>Not sure</span></label>
+        </div>
+      </div>
+      <div class="q" role="radiogroup" aria-labelledby="q9">
+        <p id="q9"><b>09</b>Do you have a copy that can take you back to yesterday, not only a live synced copy?</p>
+        <div class="a">
+          <label><input type="radio" name="q9" value="yes"><span>Yes</span></label>
+          <label><input type="radio" name="q9" value="no"><span>No</span></label>
+          <label><input type="radio" name="q9" value="unsure"><span>Not sure</span></label>
+        </div>
+      </div>
+      <div class="q" role="radiogroup" aria-labelledby="q10">
+        <p id="q10"><b>10</b>Have you decided how many hours of data you can afford to lose?</p>
+        <div class="a">
+          <label><input type="radio" name="q10" value="yes"><span>Yes</span></label>
+          <label><input type="radio" name="q10" value="no"><span>No</span></label>
+          <label><input type="radio" name="q10" value="unsure"><span>Not sure</span></label>
+        </div>
+      </div>
+      </div>
+    </div>
+    <div class="q-group" data-name="Knowing" data-link="../blog/knight-capital/" data-linktext="how ignored warnings and manual steps add up">
+      <h2><b>03</b> / Knowing</h2>
+      <div class="q-list">
+      <div class="q" role="radiogroup" aria-labelledby="q11">
+        <p id="q11"><b>11</b>Would you learn about an outage before a customer tells you?</p>
+        <div class="a">
+          <label><input type="radio" name="q11" value="yes"><span>Yes</span></label>
+          <label><input type="radio" name="q11" value="no"><span>No</span></label>
+          <label><input type="radio" name="q11" value="unsure"><span>Not sure</span></label>
+        </div>
+      </div>
+      <div class="q" role="radiogroup" aria-labelledby="q12">
+        <p id="q12"><b>12</b>Does every new service get monitoring from its first day?</p>
+        <div class="a">
+          <label><input type="radio" name="q12" value="yes"><span>Yes</span></label>
+          <label><input type="radio" name="q12" value="no"><span>No</span></label>
+          <label><input type="radio" name="q12" value="unsure"><span>Not sure</span></label>
+        </div>
+      </div>
+      <div class="q" role="radiogroup" aria-labelledby="q13">
+        <p id="q13"><b>13</b>Does every alert have a named owner?</p>
+        <div class="a">
+          <label><input type="radio" name="q13" value="yes"><span>Yes</span></label>
+          <label><input type="radio" name="q13" value="no"><span>No</span></label>
+          <label><input type="radio" name="q13" value="unsure"><span>Not sure</span></label>
+        </div>
+      </div>
+      <div class="q" role="radiogroup" aria-labelledby="q14">
+        <p id="q14"><b>14</b>Is it written down who decides what during an outage?</p>
+        <div class="a">
+          <label><input type="radio" name="q14" value="yes"><span>Yes</span></label>
+          <label><input type="radio" name="q14" value="no"><span>No</span></label>
+          <label><input type="radio" name="q14" value="unsure"><span>Not sure</span></label>
+        </div>
+      </div>
+      <div class="q" role="radiogroup" aria-labelledby="q15">
+        <p id="q15"><b>15</b>After the last outage, did you write down what happened and what you changed?</p>
+        <div class="a">
+          <label><input type="radio" name="q15" value="yes"><span>Yes</span></label>
+          <label><input type="radio" name="q15" value="no"><span>No</span></label>
+          <label><input type="radio" name="q15" value="unsure"><span>Not sure</span></label>
+        </div>
+      </div>
+      </div>
+    </div>
+    <div class="q-group" data-name="Money and ownership" data-link="../blog/aws-compute-bill-half/" data-linktext="where idle capacity hides in a cloud bill">
+      <h2><b>04</b> / Money and ownership</h2>
+      <div class="q-list">
+      <div class="q" role="radiogroup" aria-labelledby="q16">
+        <p id="q16"><b>16</b>Do you know what each environment (live, test) costs per month?</p>
+        <div class="a">
+          <label><input type="radio" name="q16" value="yes"><span>Yes</span></label>
+          <label><input type="radio" name="q16" value="no"><span>No</span></label>
+          <label><input type="radio" name="q16" value="unsure"><span>Not sure</span></label>
+        </div>
+      </div>
+      <div class="q" role="radiogroup" aria-labelledby="q17">
+        <p id="q17"><b>17</b>Do test environments switch off outside working hours?</p>
+        <div class="a">
+          <label><input type="radio" name="q17" value="yes"><span>Yes</span></label>
+          <label><input type="radio" name="q17" value="no"><span>No</span></label>
+          <label><input type="radio" name="q17" value="unsure"><span>Not sure</span></label>
+        </div>
+      </div>
+      <div class="q" role="radiogroup" aria-labelledby="q18">
+        <p id="q18"><b>18</b>Has someone compared what you pay for with what you use in the last six months?</p>
+        <div class="a">
+          <label><input type="radio" name="q18" value="yes"><span>Yes</span></label>
+          <label><input type="radio" name="q18" value="no"><span>No</span></label>
+          <label><input type="radio" name="q18" value="unsure"><span>Not sure</span></label>
+        </div>
+      </div>
+      <div class="q" role="radiogroup" aria-labelledby="q19">
+        <p id="q19"><b>19</b>Could the system keep running if the person who knows it best left tomorrow?</p>
+        <div class="a">
+          <label><input type="radio" name="q19" value="yes"><span>Yes</span></label>
+          <label><input type="radio" name="q19" value="no"><span>No</span></label>
+          <label><input type="radio" name="q19" value="unsure"><span>Not sure</span></label>
+        </div>
+      </div>
+      <div class="q" role="radiogroup" aria-labelledby="q20">
+        <p id="q20"><b>20</b>Are the domain, the cloud accounts and the code in accounts the company owns?</p>
+        <div class="a">
+          <label><input type="radio" name="q20" value="yes"><span>Yes</span></label>
+          <label><input type="radio" name="q20" value="no"><span>No</span></label>
+          <label><input type="radio" name="q20" value="unsure"><span>Not sure</span></label>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="result" class="d-sec d-services">
+  <div class="wrap res">
+    <div aria-live="polite">
+      <p class="d-label"><b>Your result</b></p>
+      <p class="score"><b id="score">0</b><span>/ 20</span></p>
+      <p class="band serif" id="band">Answer the questions to see where you stand.</p>
+      <ul class="bars">
+        <li id="bar0">Releases<u><i></i></u><span>0 / 5</span></li>
+        <li id="bar1">Data<u><i></i></u><span>0 / 5</span></li>
+        <li id="bar2">Knowing<u><i></i></u><span>0 / 5</span></li>
+        <li id="bar3">Money and ownership<u><i></i></u><span>0 / 5</span></li>
+      </ul>
+      <p class="c-next" id="next"></p>
+    </div>
+    <div class="read">
+      <h3>How to read the score</h3>
+      <dl>
+        <dt>17–20</dt><dd>In good shape. Keep the habits and check again after any big change.</dd>
+        <dt>12–16</dt><dd>Solid, with gaps. One or two areas would hurt on a bad day.</dd>
+        <dt>6–11</dt><dd>Exposed. A failed release, a lost database or a key person leaving would cost you days.</dd>
+        <dt>0–5</dt><dd>Running on luck. Start with data: it’s the one loss you can’t undo.</dd>
+      </dl>
+      <p>Count one point for every “yes”. The questions come from public incident reports and from the checks in <a href="../blog/">the blog</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact d-contact">
+  <img class="d-bg" src="../../img/devops/rack-1600.webp" srcset="../../img/devops/rack-800.webp 800w, ../../img/devops/rack-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="900" loading="lazy">
+  <div class="wrap">
+    <div>
+      <p class="d-label"><b>Next</b> / Free</p>
+      <h2>Send me your <span class="hot nw">result.</span></h2>
+      <ul class="perks">
+        <li>I read your answers</li>
+        <li>I reply by email with the three things I’d fix first</li>
+        <li>No call needed, no obligation</li>
+      </ul>
+      <p class="d-hunt serif">We hunt the standing dominos before they fall.</p>
+      <div class="direct">
+        <p>Or email me: <a href="mailto:ivan.nemyrovskyi@nmy.agency">ivan.nemyrovskyi@nmy.agency</a></p>
+      </div>
+    </div>
+    <form class="form" action="https://formgong.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="fk_bKtJuNZFhDrxris7Mav7Y2JN">
+      <input type="hidden" name="_lang" value="en">
+      <label>Your name<input type="text" name="name" required autocomplete="name" enterkeyhint="next" placeholder="John Smith"></label>
+      <label>Work email<input type="email" name="email" required autocomplete="email" inputmode="email" enterkeyhint="next" placeholder="john@company.com"></label>
+      <!-- text, not url: people type "acme.com" without https:// -->
+      <label><span>Company website <small>(optional)</small></span><input type="text" name="website" inputmode="url" autocomplete="url" enterkeyhint="next" placeholder="company.com"></label>
+      <label><span>Your result <small>(filled in from your answers, edit as you like)</small></span><textarea name="message" rows="4" placeholder="Answer the questions above and your result appears here."></textarea></label>
+      <!-- spam trap, hidden inline so it stays invisible even before CSS loads -->
+      <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><input name="botcheck" tabindex="-1" autocomplete="off"></div>
+      <button type="submit" class="btn btn-red">Send my result</button>
+      <div role="status">
+        <p class="form-msg" data-fg-success hidden>Thank you! I’ve got your result and will reply by email.</p>
+        <p class="form-msg form-bad" data-fg-error hidden></p>
+      </div>
+      <p class="note">I use your details only to reply. No spam. <a href="../privacy.html">Privacy notice</a></p>
+      <p class="fg-credit"><a href="https://formgong.com/en/?ref=badge&amp;utm_source=badge&amp;utm_medium=form&amp;utm_campaign=designer" target="_blank" rel="noopener">Form by Formgong</a></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="../" class="logo"><b><span class="red">N</span>MY</b><small>AGENCY</small></a>
+    <span>© 2026 NMY Agency · <a href="../blog/">Blog</a> · <a href="../devops/">DevOps for teams</a> · <a href="../privacy.html">Privacy notice</a></span>
+    <p class="imprint">Ivan Nemyrovskyi, individual entrepreneur registered in Georgia · <a href="mailto:ivan.nemyrovskyi@nmy.agency">ivan.nemyrovskyi@nmy.agency</a></p>
+  </div>
+</footer>
+
+<script src="https://formgong.com/fg.js" defer></script>
+<script>
+// score the answers in the browser; the result goes into the message box until the visitor edits it
+const groups = [...document.querySelectorAll('.q-group')];
+const total = document.querySelectorAll('.q').length;
+const score = document.getElementById('score'), band = document.getElementById('band'), next = document.getElementById('next');
+const msg = document.querySelector('textarea[name=message]');
+const bands = [
+  [17, 'In good shape.'],
+  [12, 'Solid, with gaps.'],
+  [6, 'Exposed. A normal bad day would cost you days.'],
+  [0, 'Running on luck.']
+];
+let edited = false;
+msg.addEventListener('input', () => { edited = true; });
+function update() {
+  let yesAll = 0, answered = 0;
+  const parts = [], weak = [], ys = [];
+  groups.forEach((g, i) => {
+    const qs = [...g.querySelectorAll('.q')];
+    let yes = 0, done = 0;
+    qs.forEach(q => {
+      const c = q.querySelector('input:checked');
+      if (!c) return;
+      done++;
+      if (c.value === 'yes') yes++; else weak.push(q.querySelector('b').textContent);
+    });
+    yesAll += yes; answered += done;
+    const bar = document.getElementById('bar' + i);
+    bar.querySelector('i').style.width = yes / qs.length * 100 + '%';
+    bar.querySelector('span').textContent = yes + ' / ' + qs.length;
+    parts.push(g.dataset.name + ' ' + yes + '/' + qs.length);
+    ys.push(yes);
+  });
+  const all = answered === total;
+  score.textContent = yesAll;
+  band.textContent = all ? bands.find(b => yesAll >= b[0])[1]
+    : answered ? 'Answered ' + answered + ' of ' + total + '. Keep going.' : 'Answer the questions to see where you stand.';
+  next.textContent = '';
+  if (all && yesAll < total) {
+    // the weakest area; on a tie data comes first, because lost data is the one thing you can't undo
+    const g = groups[[1, 0, 2, 3].reduce((w, i) => ys[i] < ys[w] ? i : w)];
+    const a = document.createElement('a');
+    a.href = g.dataset.link; a.textContent = g.dataset.linktext;
+    next.append('Start with ' + g.dataset.name.toLowerCase() + ': ', a, '.');
+  } else if (all) {
+    next.textContent = 'Nothing to fix first. Check again after the next big change.';
+  }
+  if (!edited) msg.value = all ? 'My result: ' + yesAll + '/' + total + ' (' + parts.join(', ') + '). No or not sure: ' + (weak.join(', ') || 'none') + '.' : '';
+}
+document.getElementById('quiz').addEventListener('change', update);
+</script>
+</body>
+</html>
